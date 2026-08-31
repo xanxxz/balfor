@@ -86,6 +86,7 @@ export function Header() {
               height={142}
               alt="BALFOR"
               priority
+              sizes="(max-width: 1271px) 178px, (max-width: 1514px) 14vw, 212px"
             />
           </Link>
 

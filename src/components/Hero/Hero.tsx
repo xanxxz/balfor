@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import { CooperationLink } from "../CooperationLink/CooperationLink";
 import styles from "./Hero.module.css";
@@ -40,10 +42,12 @@ export function Hero() {
           <div className={styles.visual}>
             <Image
               className={styles.image}
-              src="/images/home/hero-production.jpg"
+              src="/images/home/hero-production.webp"
               alt="Роботизированное оборудование в современном производственном цехе"
+              blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
               fill
-              priority
+              placeholder="blur"
+              preload
               sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1399px) 48vw, 650px"
             />
             <span className={styles.visualIndex}>01 / BALFOR</span>

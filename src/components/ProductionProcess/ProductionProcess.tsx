@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./ProductionProcess.module.css";
 import { ProductionProcessReveal } from "./ProductionProcessReveal";
@@ -53,7 +55,7 @@ export function ProductionProcess() {
         <ProductionProcessReveal>
           <header className={styles.intro} data-process-step>
             <p className={styles.sectionIndex} data-reveal-item>
-              <span>03</span>
+              <span>04</span>
               <span aria-hidden="true">/</span>
               <span>Производство</span>
             </p>
@@ -91,8 +93,10 @@ export function ProductionProcess() {
                     className={styles.image}
                     src={stage.image}
                     alt={stage.alt}
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
-                    sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 58vw, 760px"
+                    placeholder="blur"
+                    sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 68vw, 860px"
                   />
                 </figure>
               </article>

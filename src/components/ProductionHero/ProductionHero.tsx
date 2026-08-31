@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_DARK } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./ProductionHero.module.css";
 
@@ -43,9 +45,11 @@ export function ProductionHero() {
               className={styles.image}
               src="/images/production/production-hero-equipment.webp"
               alt="Литьевое промышленное оборудование в производственном цехе BALFOR"
+              blurDataURL={IMAGE_PLACEHOLDER_DARK}
               fill
-              priority
-              sizes="(max-width: 820px) 100vw, (max-width: 1199px) 68vw, 900px"
+              placeholder="blur"
+              preload
+              sizes="(max-width: 820px) 100vw, (max-width: 1199px) 88vw, 1160px"
             />
           </div>
         </div>

@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
 import styles from "./Gallery.module.css";
@@ -18,8 +20,8 @@ const images = [
     sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
   },
   {
-    src: "/images/gallery/balfor-silicone-hoses.webp",
-    alt: "Красные и синие патрубки на производственной стойке BALFOR",
+    src: "/images/production/video/candidate-silicone-hoses.webp",
+    alt: "Силиконовые патрубки BALFOR в производственном цехе",
     className: styles.siliconeHoses,
     sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
   },
@@ -33,7 +35,7 @@ const images = [
     src: "/images/gallery/balfor-production-line.webp",
     alt: "Литьевое оборудование и рабочий участок в цехе BALFOR",
     className: styles.packaging,
-    sizes: "(max-width: 767px) calc(100vw - 40px), 100vw",
+    sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1439px) 92vw, 1320px",
   },
 ] as const;
 
@@ -65,7 +67,9 @@ export function Gallery() {
                   className={styles.image}
                   src={image.src}
                   alt={image.alt}
+                  blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                   fill
+                  placeholder="blur"
                   sizes={image.sizes}
                 />
               </figure>

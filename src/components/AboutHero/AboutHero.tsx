@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./AboutHero.module.css";
 
@@ -40,8 +42,10 @@ export function AboutHero() {
                 className={styles.image}
                 src="/images/about/about-production.webp"
                 alt="Промышленный пресс и оснастка для изготовления резиновых компонентов"
+                blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill
-                priority
+                placeholder="blur"
+                preload
                 sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 76vw, 1040px"
               />
             </div>

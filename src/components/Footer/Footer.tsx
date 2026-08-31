@@ -33,6 +33,7 @@ export function Footer() {
               <Image
                 alt="BALFOR"
                 height={142}
+                sizes="224px"
                 src="/brand/logo_rus_b.png"
                 width={992}
               />

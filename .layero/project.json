@@ -1,0 +1,11 @@
+{
+  "framework_hint": "nextjs",
+  "build_cmd": "npm run build",
+  "output_dir": ".next",
+  "analytics_enabled": false,
+  "env_vars": {},
+  "project_id": "acc51659-e580-467d-9707-85a658ba97f1",
+  "slug": "balfor",
+  "organization_slug": "sssvam2",
+  "apex_hostname": "balfor.layero.app"
+}

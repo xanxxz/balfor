@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./AboutHistory.module.css";
 import { AboutHistoryReveal } from "./AboutHistoryReveal";
@@ -45,8 +47,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2024-04-workshop-renovation-01.webp"
                     alt="Ремонт производственного помещения BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
-                    loading="eager"
+                    placeholder="blur"
                     sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 65vw, 860px"
                   />
                 </div>
@@ -76,7 +79,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2024-07-equipment-02.webp"
                     alt="Первое производственное оборудование в цехе BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 65vw, 860px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -92,7 +97,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2024-07-equipment-01.webp"
                     alt="Производственный станок в цехе BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(100vw - 40px), (max-width: 1199px) 31vw, 390px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -108,7 +115,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2024-07-equipment-03.webp"
                     alt="Подготовленный производственный цех с оборудованием BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(100vw - 40px), (max-width: 1199px) 31vw, 520px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -138,7 +147,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2025-07-materials-storage-01.webp"
                     alt="Материалы в производственном помещении BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 65vw, 860px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -154,7 +165,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2025-07-components-storage-01.webp"
                     alt="Компоненты на стеллажах BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(50vw - 26px), (max-width: 1199px) 31vw, 390px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -170,7 +183,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2025-07-products-storage-01.webp"
                     alt="Готовые силиконовые изделия на стеллажах BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(50vw - 26px), (max-width: 1199px) 31vw, 520px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -200,7 +215,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2026-03-expansion-01.webp"
                     alt="Монтаж металлоконструкций нового производственного участка BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 65vw, 860px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -216,7 +233,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2026-03-expansion-02.webp"
                     alt="Каркас строящегося производственного участка BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(50vw - 26px), (max-width: 1199px) 31vw, 390px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -232,7 +251,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2026-04-expansion-01.webp"
                     alt="Монтаж стен нового производственного участка BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 559px) calc(50vw - 26px), (max-width: 1199px) 31vw, 520px"
                   />
                   <figcaption className={styles.photoLabel}>
@@ -248,7 +269,9 @@ export function AboutHistory() {
                     className={styles.image}
                     src="/images/about/history/enhanced/2026-04-expansion-02.webp"
                     alt="Строительные работы внутри нового участка BALFOR"
+                    blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 65vw, 860px"
                   />
                   <figcaption className={styles.photoLabel}>

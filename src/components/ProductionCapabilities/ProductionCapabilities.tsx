@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./ProductionCapabilities.module.css";
 import { ProductionCapabilitiesReveal } from "./ProductionCapabilitiesReveal";
@@ -46,7 +48,7 @@ export function ProductionCapabilities() {
         <ProductionCapabilitiesReveal>
           <header className={styles.intro}>
             <p className={styles.sectionIndex} data-reveal-item>
-              <span>02</span>
+              <span>03</span>
               <span aria-hidden="true">/</span>
               <span>Возможности</span>
             </p>
@@ -72,8 +74,10 @@ export function ProductionCapabilities() {
                 className={styles.image}
                 src="/images/production/capabilities/equipment.webp"
                 alt="Производственное оборудование в цехе BALFOR"
+                blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill
-                sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 58vw, 760px"
+                placeholder="blur"
+                sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 68vw, 860px"
               />
             </figure>
 
@@ -87,8 +91,10 @@ export function ProductionCapabilities() {
                 className={styles.image}
                 src="/images/production/capabilities/hoses.webp"
                 alt="Готовые патрубки на производственных стеллажах BALFOR"
+                blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill
-                sizes="(max-width: 559px) calc(100vw - 40px), (max-width: 820px) 58vw, 430px"
+                placeholder="blur"
+                sizes="(max-width: 559px) calc(100vw - 40px), (max-width: 820px) 50vw, 640px"
               />
             </figure>
 

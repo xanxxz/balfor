@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { IMAGE_PLACEHOLDER_DARK } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
 import styles from "./ProductionTeaser.module.css";
@@ -53,7 +55,9 @@ export function ProductionTeaser() {
                 className={styles.image}
                 src="/images/production/production-teaser.webp"
                 alt="Формование резинотехнических деталей на промышленном прессе"
+                blurDataURL={IMAGE_PLACEHOLDER_DARK}
                 fill
+                placeholder="blur"
                 sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1023px) 55vw, 760px"
               />
             </div>

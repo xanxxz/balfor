@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./ProductionGallery.module.css";
 import { ProductionGalleryReveal } from "./ProductionGalleryReveal";
@@ -44,8 +46,10 @@ function GalleryFigure({ image }: Readonly<{ image: GalleryImage }>) {
           className={styles.image}
           src={image.src}
           alt={image.alt}
+          blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
           width={1800}
           height={1350}
+          placeholder="blur"
           sizes={image.sizes}
         />
       </div>
@@ -60,7 +64,7 @@ export function ProductionGallery() {
         <ProductionGalleryReveal>
           <header className={styles.heading}>
             <p className={styles.sectionIndex} data-reveal-item>
-              <span>04</span>
+              <span>05</span>
               <span aria-hidden="true">/</span>
               <span>Производство в деталях</span>
             </p>

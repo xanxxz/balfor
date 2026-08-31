@@ -26,3 +26,9 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 preview/
+/dist/
+.vinext/
+.wrangler/
+
+# Layero local state
+.layero/cache/

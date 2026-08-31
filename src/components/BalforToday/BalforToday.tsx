@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
+
 import { Container } from "../Container/Container";
 import styles from "./BalforToday.module.css";
 import { BalforTodayReveal } from "./BalforTodayReveal";
@@ -68,7 +70,9 @@ export function BalforToday() {
                 className={styles.image}
                 src="/images/about/today/production-presses.webp"
                 alt="Промышленные прессы в производственном цехе BALFOR"
+                blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill
+                placeholder="blur"
                 sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 56vw, 760px"
               />
             </figure>
