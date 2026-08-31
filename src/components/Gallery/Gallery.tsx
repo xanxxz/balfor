@@ -1,0 +1,78 @@
+import Image from "next/image";
+
+import { Container } from "../Container/Container";
+import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
+import styles from "./Gallery.module.css";
+
+const images = [
+  {
+    src: "/images/gallery/balfor-workshop.webp",
+    alt: "Литьевая машина в производственном цехе BALFOR",
+    className: styles.workshop,
+    sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 55vw",
+  },
+  {
+    src: "/images/gallery/balfor-formed-products.webp",
+    alt: "Готовые формованные изделия BALFOR на производственном участке",
+    className: styles.rubberParts,
+    sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
+  },
+  {
+    src: "/images/gallery/balfor-silicone-hoses.webp",
+    alt: "Красные и синие патрубки на производственной стойке BALFOR",
+    className: styles.siliconeHoses,
+    sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
+  },
+  {
+    src: "/images/gallery/balfor-metal-components.webp",
+    alt: "Металлические компоненты на производственных стеллажах BALFOR",
+    className: styles.metalRubber,
+    sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 45vw",
+  },
+  {
+    src: "/images/gallery/balfor-production-line.webp",
+    alt: "Литьевое оборудование и рабочий участок в цехе BALFOR",
+    className: styles.packaging,
+    sizes: "(max-width: 767px) calc(100vw - 40px), 100vw",
+  },
+] as const;
+
+export function Gallery() {
+  return (
+    <section className={styles.section} aria-labelledby="gallery-title">
+      <Container>
+        <ProductGroupsReveal>
+          <header className={styles.heading}>
+            <div>
+              <p className={styles.sectionIndex}>
+                <span>05</span>
+                <span aria-hidden="true">/</span>
+                <span>Галерея</span>
+              </p>
+              <h2 className={styles.title} id="gallery-title">
+                Производство в деталях
+              </h2>
+            </div>
+            <p className={styles.intro}>
+              Оборудование, производственные процессы и автокомпоненты BALFOR.
+            </p>
+          </header>
+
+          <div className={styles.gallery}>
+            {images.map((image) => (
+              <figure className={`${styles.item} ${image.className}`} key={image.src}>
+                <Image
+                  className={styles.image}
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes={image.sizes}
+                />
+              </figure>
+            ))}
+          </div>
+        </ProductGroupsReveal>
+      </Container>
+    </section>
+  );
+}

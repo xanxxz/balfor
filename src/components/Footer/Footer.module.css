@@ -1,0 +1,143 @@
+.footer {
+  padding-block: clamp(56px, 6vw, 80px) 26px;
+  color: var(--color-background);
+  background: var(--color-primary-dark);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(180px, 0.62fr) minmax(220px, 0.72fr);
+  gap: clamp(40px, 7vw, 112px);
+}
+
+.brand {
+  max-width: 400px;
+}
+
+.logo {
+  display: block;
+  width: min(224px, 100%);
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.brand > p {
+  max-width: 330px;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.navigation,
+.contacts {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  gap: 12px;
+}
+
+.label {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.navigation a,
+.contacts a,
+.legal a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition:
+    color var(--transition-duration) var(--transition-timing),
+    opacity var(--transition-duration) var(--transition-timing);
+}
+
+.navigation a:hover,
+.contacts a:hover,
+.legal a:hover {
+  color: var(--color-background);
+}
+
+.contacts a:first-of-type {
+  color: var(--color-background);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.contacts a:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.navigation a:focus-visible,
+.contacts a:focus-visible,
+.legal a:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.bottom {
+  display: flex;
+  margin-top: clamp(46px, 5vw, 68px);
+  padding-top: 22px;
+  align-items: start;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.17);
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.75rem;
+  gap: 28px;
+}
+
+.legal {
+  display: flex;
+  max-width: 660px;
+  justify-content: flex-end;
+  gap: clamp(20px, 3vw, 42px);
+}
+
+.legal a {
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-block: 48px 22px;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .brand > p {
+    margin-top: 20px;
+  }
+
+  .navigation,
+  .contacts {
+    gap: 10px;
+  }
+
+  .bottom {
+    display: block;
+    margin-top: 40px;
+  }
+
+  .legal {
+    margin-top: 18px;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+  }
+}
