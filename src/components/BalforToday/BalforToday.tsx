@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./BalforToday.module.css";
 import { BalforTodayReveal } from "./BalforTodayReveal";
 
@@ -25,7 +25,7 @@ export function BalforToday() {
           <div className={styles.layout}>
             <div className={styles.content}>
               <p className={styles.sectionIndex} data-reveal-item>
-                <span>03</span>
+                <span>02</span>
                 <span aria-hidden="true">/</span>
                 <span>BALFOR сегодня</span>
               </p>
@@ -48,6 +48,11 @@ export function BalforToday() {
                 выпуска и упаковки готовой продукции.
               </p>
 
+              <p className={styles.detail} data-reveal-item>
+                Наша миссия — создавать продукт, который превосходит ожидания.
+                За каждой деталью стоят технологии, контроль и внимание к результату.
+              </p>
+
               <ol className={styles.facts} data-reveal-item>
                 {FACTS.map((fact, index) => (
                   <li key={fact}>
@@ -57,7 +62,7 @@ export function BalforToday() {
                 ))}
               </ol>
 
-              <Link className={styles.link} href="/production" data-reveal-item>
+              <Link className={styles.link} href="#production-capabilities" data-reveal-item>
                 <span>Посмотреть производство</span>
                 <span className={styles.arrow} aria-hidden="true">
                   →
@@ -68,7 +73,7 @@ export function BalforToday() {
             <figure className={styles.visual} data-reveal-item>
               <Image
                 className={styles.image}
-                src="/images/about/today/production-presses.webp"
+                src="/images/about/today/production-presses-retouched.webp"
                 alt="Промышленные прессы в производственном цехе BALFOR"
                 blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill

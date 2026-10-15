@@ -1,15 +1,14 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
 import styles from "./Gallery.module.css";
 
 const images = [
   {
-    src: "/images/gallery/balfor-workshop.webp",
-    alt: "Литьевая машина в производственном цехе BALFOR",
+    src: "/images/production/gallery/essay-presses-retouched.webp",
+    alt: "Прессовое оборудование в производственном цехе BALFOR",
     className: styles.workshop,
     sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 55vw",
   },
@@ -26,13 +25,13 @@ const images = [
     sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
   },
   {
-    src: "/images/gallery/balfor-metal-components.webp",
+    src: "/images/gallery/balfor-metal-components-retouched.webp",
     alt: "Металлические компоненты на производственных стеллажах BALFOR",
     className: styles.metalRubber,
     sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 45vw",
   },
   {
-    src: "/images/gallery/balfor-production-line.webp",
+    src: "/images/gallery/balfor-production-line-retouched.webp",
     alt: "Литьевое оборудование и рабочий участок в цехе BALFOR",
     className: styles.packaging,
     sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1439px) 92vw, 1320px",
@@ -47,7 +46,7 @@ export function Gallery() {
           <header className={styles.heading}>
             <div>
               <p className={styles.sectionIndex}>
-                <span>05</span>
+                <span>04</span>
                 <span aria-hidden="true">/</span>
                 <span>Галерея</span>
               </p>

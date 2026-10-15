@@ -34,7 +34,7 @@
   margin-bottom: 18px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -113,7 +113,7 @@
 
 .period {
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.09em;
@@ -124,7 +124,7 @@
   max-width: 185px;
   margin-top: 10px;
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -311,7 +311,7 @@
 
   .sectionIndex {
     margin-bottom: 18px;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   .sectionIndex::before {

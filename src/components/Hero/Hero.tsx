@@ -1,17 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import { CooperationLink } from "../CooperationLink/CooperationLink";
 import styles from "./Hero.module.css";
-
-const markers = [
-  "Собственный бренд BALFOR",
-  "Контрактное производство",
-  "Производство в России",
-] as const;
 
 export function Hero() {
   return (
@@ -32,7 +26,7 @@ export function Hero() {
               <CooperationLink className={styles.primaryAction}>
                 Обсудить сотрудничество
               </CooperationLink>
-              <Link className={styles.secondaryAction} href="/production">
+              <Link className={styles.secondaryAction} href="/about#production-capabilities">
                 О производстве
                 <span aria-hidden="true">→</span>
               </Link>
@@ -42,8 +36,8 @@ export function Hero() {
           <div className={styles.visual}>
             <Image
               className={styles.image}
-              src="/images/home/hero-production.webp"
-              alt="Роботизированное оборудование в современном производственном цехе"
+              src="/images/home/hero-production-balfor-retouched.webp"
+              alt="Реальная литьевая машина в производственном цехе BALFOR"
               blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
               fill
               placeholder="blur"
@@ -54,9 +48,8 @@ export function Hero() {
           </div>
 
           <ul className={styles.markers} aria-label="Направления работы BALFOR">
-            {markers.map((marker) => (
-              <li key={marker}>{marker}</li>
-            ))}
+            <li><Link href="/brand">Собственный бренд BALFOR</Link></li>
+            <li><Link href="/contract-production">Контрактное производство</Link></li>
           </ul>
         </div>
       </Container>

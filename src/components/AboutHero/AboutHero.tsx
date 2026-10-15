@@ -1,8 +1,7 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./AboutHero.module.css";
 
 export function AboutHero() {
@@ -23,9 +22,8 @@ export function AboutHero() {
             </div>
 
             <p className={styles.description}>
-              Производим автокомпоненты из резины, силикона и ТЭП и
-              последовательно развиваем собственную производственную
-              инфраструктуру.
+              ООО «Балфор» производит автокомпоненты для автомобилей ВАЗ, ГАЗ,
+              УАЗ и КАМАЗ и развивает линейку для иномарок.
             </p>
           </div>
 

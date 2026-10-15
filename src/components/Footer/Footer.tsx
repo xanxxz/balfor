@@ -1,15 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { CONTACTS } from "@/lib/contacts";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./Footer.module.css";
 
 const navigation = [
   { href: "/", label: "Главная" },
   { href: "/about", label: "О компании" },
-  { href: "/production", label: "Производство" },
+  { href: "/brand", label: "Бренд BALFOR" },
+  { href: "/contract-production", label: "Контрактное производство" },
   { href: "/contacts", label: "Контакты" },
 ] as const;
 

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { IMAGE_PLACEHOLDER_DARK } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
 import styles from "./ProductionTeaser.module.css";
 
@@ -22,7 +22,7 @@ export function ProductionTeaser() {
             <div className={styles.content}>
               <div className={styles.heading}>
                 <p className={styles.sectionIndex}>
-                  <span>04</span>
+                  <span>02</span>
                   <span aria-hidden="true">/</span>
                   <span>Производство</span>
                 </p>
@@ -44,7 +44,7 @@ export function ProductionTeaser() {
                 ))}
               </ol>
 
-              <Link className={styles.cta} href="/production">
+              <Link className={styles.cta} href="/about#production-capabilities">
                 Подробнее о производстве
                 <span aria-hidden="true">→</span>
               </Link>

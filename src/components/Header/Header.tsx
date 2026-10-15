@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { CONTACTS } from "@/lib/contacts";
+import { Image } from "@/components/StaticImage/StaticImage";
 
 import { Container } from "../Container/Container";
 import { CooperationLink } from "../CooperationLink/CooperationLink";
@@ -14,7 +14,8 @@ import styles from "./Header.module.css";
 const navigation = [
   { href: "/", label: "Главная" },
   { href: "/about", label: "О компании" },
-  { href: "/production", label: "Производство" },
+  { href: "/brand", label: "Бренд BALFOR" },
+  { href: "/contract-production", label: "Контрактное производство" },
   { href: "/contacts", label: "Контакты" },
 ] as const;
 
@@ -23,7 +24,7 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const desktopMedia = window.matchMedia("(min-width: 1180px)");
+    const desktopMedia = window.matchMedia("(min-width: 1200px)");
 
     function handleDesktopChange(event: MediaQueryListEvent) {
       if (event.matches) {
@@ -86,7 +87,7 @@ export function Header() {
               height={142}
               alt="BALFOR"
               priority
-              sizes="(max-width: 1271px) 178px, (max-width: 1514px) 14vw, 212px"
+              sizes="(max-width: 1199px) 178px, (max-width: 1514px) 14vw, 212px"
             />
           </Link>
 
@@ -105,15 +106,12 @@ export function Header() {
                 </Link>
               ))}
             </nav>
+          </div>
 
-            <div className={styles.actions}>
-              <a className={styles.phone} href={CONTACTS.phoneHref}>
-                {CONTACTS.phone}
-              </a>
-              <CooperationLink className={styles.cta}>
-                Обсудить сотрудничество
-              </CooperationLink>
-            </div>
+          <div className={styles.actions}>
+            <CooperationLink className={styles.cta}>
+              Обсудить сотрудничество
+            </CooperationLink>
           </div>
 
           <button

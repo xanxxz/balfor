@@ -19,7 +19,7 @@
   margin-bottom: 20px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -93,8 +93,8 @@
 }
 
 .zoneLabel {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -125,26 +125,19 @@
 
 .metricValue {
   display: block;
-  font-size: clamp(4.75rem, 6.5vw, 6.25rem);
+  max-width: 390px;
+  font-size: clamp(1.6rem, 2.3vw, 2.45rem);
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 
-.metric:nth-child(2) .metricValue {
-  font-size: clamp(4.4rem, 6vw, 5.75rem);
-}
-
-.metric:nth-child(3) .metricValue {
-  font-size: clamp(3.75rem, 5.1vw, 4.8rem);
-}
 
 .metricDescription {
   max-width: 360px;
   margin-top: 18px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(1rem, 1vw, 1.0625rem);
   line-height: 1.5;
 }
 
@@ -185,9 +178,9 @@
 .benefitDescription {
   max-width: 520px;
   margin-top: 7px;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .ctaRow {
@@ -198,13 +191,13 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid rgba(255, 255, 255, 0.28);
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.8);
   gap: 32px;
 }
 
 .ctaRow p {
   max-width: 390px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .cta {
@@ -213,11 +206,11 @@
   padding: 12px 20px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-background);
+  border: 1px solid var(--color-action);
   border-radius: var(--radius-small);
-  color: var(--color-primary-dark);
-  background: var(--color-background);
-  font-size: 0.9375rem;
+  color: var(--color-action-text);
+  background: var(--color-action);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -231,12 +224,21 @@
   transition: transform var(--transition-duration) var(--transition-timing);
 }
 
-.cta:hover {
-  color: var(--color-background);
-  background: transparent;
+.cta:hover,
+.cta:focus-visible {
+  background: var(--color-action-hover);
 }
 
-.cta:hover span {
+.cta:active {
+  background: var(--color-action-active);
+}
+
+.cta:focus-visible {
+  outline-color: var(--color-background);
+}
+
+.cta:hover span,
+.cta:focus-visible span {
   transform: translateX(4px);
 }
 
@@ -325,17 +327,6 @@
     width: 59%;
   }
 
-  .metricValue {
-    font-size: clamp(4.2rem, 7vw, 5.2rem);
-  }
-
-  .metric:nth-child(2) .metricValue {
-    font-size: clamp(3.9rem, 6.5vw, 4.8rem);
-  }
-
-  .metric:nth-child(3) .metricValue {
-    font-size: clamp(3.25rem, 5.4vw, 4rem);
-  }
 
   .benefit {
     min-height: 108px;
@@ -350,7 +341,7 @@
   }
 
   .benefitDescription {
-    font-size: 0.78125rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -445,20 +436,12 @@
     display: block;
   }
 
-  .metricValue,
-  .metric:nth-child(2) .metricValue {
-    font-size: clamp(4rem, 20vw, 5rem);
-  }
-
-  .metric:nth-child(3) .metricValue {
-    font-size: clamp(3.45rem, 17vw, 4.25rem);
-  }
 
   .metricDescription {
     max-width: 300px;
     margin-top: 18px;
     padding-bottom: 0;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .service {
@@ -490,7 +473,7 @@
   }
 
   .benefitDescription {
-    font-size: 0.78125rem;
+    font-size: 0.875rem;
   }
 
   .ctaRow {
@@ -522,5 +505,10 @@
   .cta,
   .cta span {
     transition: none;
+  }
+
+  .cta:hover span,
+  .cta:focus-visible span {
+    transform: none;
   }
 }

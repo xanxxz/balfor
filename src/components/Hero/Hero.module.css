@@ -57,7 +57,7 @@
   align-items: center;
   margin-bottom: 24px;
   color: var(--color-primary);
-  font-size: 0.8125rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -72,6 +72,7 @@
 }
 
 .title {
+  width: calc(100% + clamp(44px, 5vw, 76px));
   max-width: 680px;
   font-size: clamp(4rem, 5.55vw, 5.125rem);
   font-weight: 600;
@@ -101,7 +102,7 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-small);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -113,14 +114,24 @@
 
 .primaryAction {
   padding-inline: 24px;
-  border: 1px solid var(--color-primary);
-  color: var(--color-background);
-  background: var(--color-primary);
+  border: 1px solid var(--color-action);
+  color: var(--color-action-text);
+  background: var(--color-action);
 }
 
-.primaryAction:hover {
-  border-color: var(--color-primary-dark);
-  background: var(--color-primary-dark);
+.primaryAction:hover,
+.primaryAction:focus-visible {
+  border-color: var(--color-action-hover);
+  background: var(--color-action-hover);
+}
+
+.primaryAction:active {
+  border-color: var(--color-action-active);
+  background: var(--color-action-active);
+}
+
+.primaryAction:focus-visible {
+  outline-color: var(--color-primary-dark);
 }
 
 .secondaryAction {
@@ -136,13 +147,15 @@
   transition: transform var(--transition-duration) var(--transition-timing);
 }
 
-.secondaryAction:hover {
+.secondaryAction:hover,
+.secondaryAction:focus-visible {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-.secondaryAction:hover span {
-  transform: translateX(3px);
+.secondaryAction:hover span,
+.secondaryAction:focus-visible span {
+  transform: translateX(4px);
 }
 
 .visual {
@@ -169,9 +182,8 @@
 }
 
 .image {
-  filter: saturate(0.84) contrast(1.03) brightness(0.98);
   object-fit: cover;
-  object-position: 57% center;
+  object-position: 55% center;
 }
 
 .visualIndex {
@@ -182,7 +194,7 @@
   padding: 10px 16px;
   color: var(--color-background);
   background: var(--color-primary-dark);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -192,7 +204,7 @@
   top: -12px;
   display: grid;
   grid-area: markers;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: start;
   margin: 0;
   padding: 0;
@@ -205,7 +217,7 @@
   position: relative;
   padding: 18px 12px 0 17px;
   color: var(--color-text);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -225,9 +237,20 @@
   left: 0;
   width: 5px;
   height: 5px;
-  background: var(--color-primary);
+  background: var(--color-accent);
   content: "";
 }
+
+.markers a {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--transition-duration) var(--transition-timing);
+}
+.markers a:hover { color: var(--color-primary); }
+.markers a:focus-visible { border-radius: var(--radius-small); }
 
 @media (max-width: 1099px) {
   .inner {
@@ -236,6 +259,7 @@
   }
 
   .title {
+    width: calc(100% + 42px);
     font-size: clamp(3rem, 5.2vw, 3.5rem);
   }
 
@@ -304,6 +328,7 @@
   }
 
   .title {
+    width: 100%;
     max-width: 680px;
     font-size: clamp(3.5rem, 9vw, 4.5rem);
   }
@@ -324,7 +349,7 @@
 
   .markers {
     top: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .markers li {
@@ -357,7 +382,7 @@
 
   .eyebrow {
     margin-bottom: 20px;
-    font-size: 0.6875rem;
+    font-size: 1rem;
     letter-spacing: 0.07em;
   }
 
@@ -413,7 +438,7 @@
     min-height: 47px;
     padding: 14px 12px 12px 18px;
     border-bottom: 1px solid var(--color-border);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .markers li + li {
@@ -430,6 +455,12 @@
   }
 }
 
+@media (max-width: 359px) {
+  .title {
+    font-size: 2.2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .content,
   .visual,
@@ -438,6 +469,15 @@
   }
 
   .secondaryAction span {
+    transition: none;
+  }
+
+  .secondaryAction:hover span,
+  .secondaryAction:focus-visible span {
+    transform: none;
+  }
+
+  .markers a span {
     transition: none;
   }
 }

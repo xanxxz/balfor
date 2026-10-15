@@ -24,33 +24,20 @@ type Benefit = Readonly<{
 
 const metrics = [
   {
-    value: "−30%",
-    description: "Вы покупаете дешевле, чем у других",
+    value: "Высокая прибыль",
+    description: "Конкурентные оптовые цены позволяют сформировать высокую наценку",
   },
   {
-    value: "+20%",
-    description:
-      "Вы продаёте своему клиенту на 20% дешевле, сохраняя свою прибыль",
+    value: "Ответственное хранение",
+    description: "Платите только за то, что продали",
   },
   {
-    value: "до 5%",
-    description:
-      "Компенсация от дебиторской задолженности по ретро-бонусному контракту",
+    value: "Маркетинговая поддержка",
+    description: "Маркетинговые активности, POS-материалы, сувениры и оборудование для выкладки",
   },
 ] as const satisfies readonly Metric[];
 
 const benefits = [
-  {
-    title: "Ответственное хранение",
-    description: "Платите только за то, что продали",
-    icon: "storage",
-  },
-  {
-    title: "Маркетинговая поддержка",
-    description:
-      "Маркетинговые активности, POS-материалы, сувениры и оборудование для выкладки",
-    icon: "marketing",
-  },
   {
     title: "Гибкая система возвратов",
     description:
@@ -136,7 +123,7 @@ export function PartnerBenefits() {
           <div className={styles.headingRow}>
             <div className={styles.headingPrimary}>
               <p className={styles.sectionIndex}>
-                <span>03</span>
+                <span>05</span>
                 <span aria-hidden="true">/</span>
                 <span>Партнёрам</span>
               </p>
@@ -153,7 +140,7 @@ export function PartnerBenefits() {
           <div className={styles.panel}>
             <div className={styles.composition}>
               <div className={styles.economy}>
-                <p className={styles.zoneLabel}>Экономика партнёра</p>
+                <p className={styles.zoneLabel}>Условия для партнёра</p>
                 <ol className={styles.metrics}>
                   {metrics.map((metric) => (
                     <li className={styles.metric} key={metric.value}>
@@ -192,7 +179,7 @@ export function PartnerBenefits() {
 
             <div className={styles.ctaRow}>
               <p>Готовы обсудить формат работы для вашего бизнеса?</p>
-              <CooperationLink className={styles.cta}>
+              <CooperationLink className={styles.cta} interest="dealer">
                 Обсудить условия сотрудничества
                 <span aria-hidden="true">→</span>
               </CooperationLink>

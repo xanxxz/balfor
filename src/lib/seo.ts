@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/u, "");
 
 function parseSiteUrl(value: string | undefined) {
   if (!value) {
@@ -14,7 +15,7 @@ function parseSiteUrl(value: string | undefined) {
       return null;
     }
 
-    url.pathname = "/";
+    url.pathname = basePath ? `${basePath}/` : "/";
     url.search = "";
     url.hash = "";
 
@@ -40,7 +41,8 @@ type PageMetadataOptions = Readonly<{
 }>;
 
 export function getAbsoluteUrl(path: `/${string}` | "/") {
-  return siteUrl ? new URL(path, siteUrl).toString() : null;
+  const relativePath = path.replace(/^\/+/, "");
+  return siteUrl ? new URL(relativePath, siteUrl).toString() : null;
 }
 
 export function createPageMetadata({

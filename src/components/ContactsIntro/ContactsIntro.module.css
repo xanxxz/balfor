@@ -37,7 +37,7 @@
   margin-bottom: 24px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
 .label {
   margin-bottom: 8px;
   color: var(--color-text-muted);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -122,7 +122,7 @@
 }
 
 .contactRow .phone {
-  color: var(--color-primary-dark);
+  color: var(--color-action-hover);
   font-size: clamp(1.75rem, 2.45vw, 2.25rem);
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -134,7 +134,7 @@
   transition: color var(--transition-duration) var(--transition-timing);
 }
 
-.contactRow:not(:first-child) a::after {
+.contactRow a[href^="mailto:"]::after {
   position: absolute;
   right: 0;
   bottom: -4px;
@@ -150,12 +150,15 @@
     transform var(--transition-duration) var(--transition-timing);
 }
 
-.contactRow:not(:first-child) a:hover::after {
+.contactRow a[href^="mailto:"]:hover::after,
+.contactRow a[href^="mailto:"]:focus-visible::after {
   opacity: 0.7;
   transform: scaleX(1);
 }
 
-.contactRow a:hover { color: var(--color-accent); }
+.contactRow a[href^="mailto:"] { color: var(--color-action-hover); }
+.contactRow a:hover,
+.contactRow a:focus-visible { color: var(--color-action-active); }
 .contactRow a:focus-visible { outline-color: var(--color-accent); }
 
 .address span { display: block; }
@@ -194,7 +197,7 @@
 
 @media (max-width: 559px) {
   .layout { padding-block: 52px 60px; }
-  .sectionIndex { margin-bottom: 19px; font-size: 0.6875rem; }
+  .sectionIndex { margin-bottom: 19px; font-size: 0.875rem; }
   .sectionIndex::before { width: 24px; }
   .title { font-size: clamp(2.75rem, 12.4vw, 3.35rem); }
   .description { margin-top: 22px; font-size: 1rem; }
@@ -216,5 +219,10 @@
     opacity: 1;
     transform: none;
     animation: none;
+  }
+
+  .contactRow a,
+  .contactRow a[href^="mailto:"]::after {
+    transition: none;
   }
 }

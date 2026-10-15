@@ -27,8 +27,8 @@
 .brand > p {
   max-width: 330px;
   margin-top: 24px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -42,8 +42,8 @@
 
 .label {
   margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -61,7 +61,10 @@
 
 .navigation a:hover,
 .contacts a:hover,
-.legal a:hover {
+.legal a:hover,
+.navigation a:focus-visible,
+.contacts a:focus-visible,
+.legal a:focus-visible {
   color: var(--color-background);
 }
 
@@ -91,8 +94,8 @@
   align-items: start;
   justify-content: space-between;
   border-top: 1px solid rgba(255, 255, 255, 0.17);
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.875rem;
   gap: 28px;
 }
 
@@ -104,9 +107,8 @@
 }
 
 .legal a {
-  color: rgba(255, 255, 255, 0.62);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
 }
 
 @media (max-width: 767px) {

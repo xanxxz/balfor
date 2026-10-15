@@ -26,10 +26,14 @@ function getCooperationScrollTop(formPanel: HTMLElement) {
   const availableViewportHeight = Math.max(0, window.innerHeight - headerHeight);
   const breathingRoom = Math.min(40, Math.max(24, window.innerHeight * 0.04));
   const formTop = window.scrollY + formRect.top;
+  const isStackedLayout = window.matchMedia("(max-width: 899px)").matches;
+  const verticalOffset = isStackedLayout
+    ? breathingRoom
+    : formRect.height < availableViewportHeight
+      ? (availableViewportHeight - formRect.height) / 2
+      : breathingRoom;
   const targetTop =
-    formRect.height < availableViewportHeight
-      ? formTop - headerHeight - (availableViewportHeight - formRect.height) / 2
-      : formTop - headerHeight - breathingRoom;
+    formTop - headerHeight - verticalOffset;
   const maximumScrollTop = Math.max(
     0,
     document.documentElement.scrollHeight - window.innerHeight,
@@ -111,7 +115,10 @@ export function CooperationLink({
 }: CooperationLinkProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const hasLocalForm = pathname === "/" || pathname === "/contacts";
+  const hasLocalForm =
+    pathname === "/" ||
+    pathname === "/contacts" ||
+    pathname === "/contract-production";
   const search = interest ? `?interest=${interest}` : "";
   const href = hasLocalForm
     ? `${pathname === "/" ? "/" : pathname}${search}`

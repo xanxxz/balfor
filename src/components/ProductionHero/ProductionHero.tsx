@@ -1,8 +1,7 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_DARK } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./ProductionHero.module.css";
 
 const DIRECTIONS = [

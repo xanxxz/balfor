@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { Container } from "../Container/Container";
@@ -20,11 +21,13 @@ import { CONTACTS } from "../../lib/contacts";
 import styles from "./ContactSection.module.css";
 
 const interestOptions = [
-  { value: "dealer", label: "Дилерство" },
+  { value: "dealer", label: "Дистрибьюторство" },
   { value: "contract", label: "Контрактное производство" },
   { value: "products", label: "Продукция BALFOR" },
-  { value: "other", label: "Другое" },
 ] as const;
+
+const isContactFormEnabled =
+  process.env.NEXT_PUBLIC_CONTACT_FORM_ENABLED !== "false";
 
 type InterestValue = (typeof interestOptions)[number]["value"];
 type FieldName = "name" | "phone" | "interest" | "consentData" | "consentPrivacy";
@@ -33,6 +36,7 @@ type SubmissionState = "idle" | "success" | "error";
 
 type ContactSectionProps = Readonly<{
   description?: string;
+  defaultInterest?: InterestValue;
   sectionNumber?: string;
   title?: string;
   variant?: "default" | "contacts";
@@ -45,19 +49,20 @@ type InterestDropdownProps = Readonly<{
 }>;
 
 type InterestParamSyncProps = Readonly<{
+  defaultInterest?: InterestValue;
   onChange: (value: InterestValue | "") => void;
 }>;
 
-function InterestParamSync({ onChange }: InterestParamSyncProps) {
+function InterestParamSync({ defaultInterest, onChange }: InterestParamSyncProps) {
   const searchParams = useSearchParams();
   const interestParam = searchParams.get("interest");
   const cooperationScrollIntent = searchParams.get("cooperation");
 
   useEffect(() => {
     onChange(
-      interestParam === "dealer" || interestParam === "contract"
+      interestParam === "dealer" || interestParam === "contract" || interestParam === "products"
         ? interestParam
-        : "",
+        : (defaultInterest ?? ""),
     );
 
     let cancelScroll: (() => void) | undefined;
@@ -74,7 +79,7 @@ function InterestParamSync({ onChange }: InterestParamSyncProps) {
     return () => {
       cancelScroll?.();
     };
-  }, [cooperationScrollIntent, interestParam, onChange]);
+  }, [cooperationScrollIntent, defaultInterest, interestParam, onChange]);
 
   return null;
 }
@@ -204,10 +209,9 @@ function getPhoneCaretPosition(value: string, digitCount: number) {
   return value.length;
 }
 
-function validateForm(data: FormData): FieldErrors {
+function validateForm(data: FormData, interest: InterestValue | ""): FieldErrors {
   const name = String(data.get("name") ?? "").trim();
   const phone = String(data.get("phone") ?? "").trim();
-  const interest = String(data.get("interest") ?? "");
   const errors: FieldErrors = {};
 
   if (!isValidName(name)) {
@@ -342,13 +346,6 @@ function InterestDropdown({ error, value, onChange }: InterestDropdownProps) {
         </span>
         <span className={styles.chevron} aria-hidden="true" />
       </button>
-      <input
-        key={value || "empty"}
-        name="interest"
-        readOnly
-        type="hidden"
-        value={value}
-      />
       {isOpen && (
         <div
           aria-activedescendant={`${listboxId}-option-${activeIndex}`}
@@ -380,7 +377,8 @@ function InterestDropdown({ error, value, onChange }: InterestDropdownProps) {
 
 export function ContactSection({
   description =
-    "Оставьте контакты — свяжемся с вами и обсудим дилерство, контрактное производство или интересующие группы продукции.",
+    "Оставьте контакты — свяжемся с вами и обсудим дистрибьюторство, контрактное производство или интересующие группы продукции.",
+  defaultInterest,
   sectionNumber = "06",
   title = "Обсудим сотрудничество",
   variant = "default",
@@ -478,11 +476,15 @@ export function ContactSection({
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    const nextErrors = validateForm(data);
+    const nextErrors = validateForm(data, interest);
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setSubmissionState("idle");
+      return;
+    }
+
+    if (!isContactFormEnabled) {
       return;
     }
 
@@ -497,7 +499,7 @@ export function ContactSection({
         body: JSON.stringify({
           name: name.trim(),
           phone: normalizePhone(phone),
-          interest: String(data.get("interest") ?? ""),
+          interest,
           consentData: data.get("consentData") === "on",
           consentPrivacy: data.get("consentPrivacy") === "on",
           website: String(data.get("website") ?? ""),
@@ -529,7 +531,7 @@ export function ContactSection({
       aria-labelledby="contact-section-title"
     >
       <Suspense fallback={null}>
-        <InterestParamSync onChange={handleInterestChange} />
+        <InterestParamSync defaultInterest={defaultInterest} onChange={handleInterestChange} />
       </Suspense>
       <Container>
         <ProductGroupsReveal>
@@ -643,9 +645,9 @@ export function ContactSection({
                       />
                       <label htmlFor="contact-consent-data">
                         Я даю{" "}
-                        <a href="/personal-data-consent">
+                        <Link href="/personal-data-consent">
                           согласие на обработку персональных данных
-                        </a>
+                        </Link>
                       </label>
                       {errors.consentData && (
                         <p
@@ -670,7 +672,7 @@ export function ContactSection({
                         type="checkbox"
                       />
                       <label htmlFor="contact-consent-privacy">
-                        Я ознакомлен с <a href="/privacy">Политикой конфиденциальности</a>
+                        Я ознакомлен с <Link href="/privacy">Политикой конфиденциальности</Link>
                       </label>
                       {errors.consentPrivacy && (
                         <p
@@ -690,7 +692,18 @@ export function ContactSection({
                     </p>
                   )}
 
-                  <button className={styles.submitButton} disabled={isSubmitting} type="submit">
+                  {!isContactFormEnabled && (
+                    <p className={styles.formNotice} role="status">
+                      Отправка формы временно недоступна. Свяжитесь с нами по
+                      телефону или почте, указанным рядом.
+                    </p>
+                  )}
+
+                  <button
+                    className={styles.submitButton}
+                    disabled={!isContactFormEnabled || isSubmitting}
+                    type="submit"
+                  >
                     {isSubmitting ? "Отправляем…" : "Отправить заявку"}
                   </button>
                 </form>

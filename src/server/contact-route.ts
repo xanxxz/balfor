@@ -1,3 +1,4 @@
+// Server handler retained for a future deployment with a Node.js runtime.
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
@@ -6,7 +7,7 @@ import { CONTACTS } from "@/lib/contacts";
 export const runtime = "nodejs";
 
 const interests = {
-  dealer: "Дилерство",
+  dealer: "Дистрибьюторство",
   contract: "Контрактное производство",
   products: "Продукция BALFOR",
   other: "Другое",

@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://xanxxz.github.io/balfor/sitemap.xml

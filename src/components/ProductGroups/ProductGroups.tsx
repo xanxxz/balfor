@@ -1,6 +1,7 @@
-import Image from "next/image";
+import Link from "next/link";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import { CooperationLink } from "../CooperationLink/CooperationLink";
 import styles from "./ProductGroups.module.css";
 import { ProductGroupsReveal } from "./ProductGroupsReveal";
@@ -226,16 +227,6 @@ export function ProductGroups() {
           </ol>
 
           <div className={styles.actions}>
-            <button
-              className={`${styles.actionLink} ${styles.priceAction}`}
-              type="button"
-              disabled
-              title="Прайс-лист будет доступен после добавления файла"
-            >
-              Узнать цены
-              <span aria-hidden="true">↓</span>
-            </button>
-
             <div className={styles.businessActions}>
               <CooperationLink
                 className={styles.actionLink}
@@ -244,13 +235,10 @@ export function ProductGroups() {
                 Условия для дистрибьюторов
                 <span aria-hidden="true">→</span>
               </CooperationLink>
-              <CooperationLink
-                className={styles.actionLink}
-                interest="contract"
-              >
+              <Link className={styles.actionLink} href="/contract-production">
                 Производство под вашим брендом
                 <span aria-hidden="true">→</span>
-              </CooperationLink>
+              </Link>
             </div>
           </div>
         </ProductGroupsReveal>

@@ -8,17 +8,18 @@
   display: flex;
   min-height: clamp(500px, 38vw, 540px);
   overflow: hidden;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
 }
 
 .content {
   position: relative;
   display: flex;
-  width: 42%;
+  width: 46%;
+  min-width: 0;
   padding: clamp(38px, 4.2vw, 64px);
   flex-direction: column;
   color: var(--color-background);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
@@ -35,7 +36,7 @@
   margin-bottom: 24px;
   align-items: center;
   color: var(--color-background);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -55,8 +56,8 @@
 }
 
 .title {
-  max-width: 520px;
-  font-size: clamp(2.75rem, 4.3vw, 4.1rem);
+  max-width: 100%;
+  font-size: clamp(2.75rem, 3.85vw, 3.6rem);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -92,14 +93,14 @@
 }
 
 .direction span {
-  color: var(--color-accent);
-  font-size: 0.6875rem;
+  color: var(--color-accent-on-dark);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
 
 .direction strong {
-  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+  font-size: clamp(0.9375rem, 1.05vw, 1rem);
   font-weight: 600;
   line-height: 1.28;
 }
@@ -110,11 +111,9 @@
   display: inline-flex;
   width: fit-content;
   margin-top: 28px;
-  padding-bottom: 7px;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
-  color: var(--color-background);
-  font-size: 0.9375rem;
+  color: var(--color-accent-on-dark);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   gap: 12px;
@@ -125,17 +124,19 @@
   transition: transform var(--transition-duration) var(--transition-timing);
 }
 
-.cta:hover {
-  color: var(--color-accent);
+.cta:hover,
+.cta:focus-visible {
+  color: var(--color-background);
 }
 
-.cta:hover span {
+.cta:hover span,
+.cta:focus-visible span {
   transform: translateX(4px);
 }
 
 .visual {
   position: relative;
-  width: 58%;
+  width: 54%;
   background: var(--color-primary-dark);
 }
 
@@ -192,16 +193,16 @@
   }
 
   .content {
-    width: 45%;
+    width: 46%;
     padding: 40px;
   }
 
   .visual {
-    width: 55%;
+    width: 54%;
   }
 
   .title {
-    font-size: clamp(2.25rem, 4.3vw, 3.4rem);
+    font-size: clamp(2.25rem, 4.1vw, 3.2rem);
   }
 
   .intro {
@@ -286,7 +287,7 @@
   }
 
   .direction strong {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .cta {
@@ -311,5 +312,10 @@
 
   .cta span {
     transition: none;
+  }
+
+  .cta:hover span,
+  .cta:focus-visible span {
+    transform: none;
   }
 }

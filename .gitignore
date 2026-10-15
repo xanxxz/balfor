@@ -3,7 +3,8 @@
 
 # next.js
 /.next
-/out
+# Static export is committed for GitHub Pages.
+# /out
 
 # production
 /build

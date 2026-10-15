@@ -1,8 +1,7 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./ProductionCapabilities.module.css";
 import { ProductionCapabilitiesReveal } from "./ProductionCapabilitiesReveal";
 
@@ -43,7 +42,7 @@ const SECONDARY_CAPABILITIES: readonly Capability[] = [
 
 export function ProductionCapabilities() {
   return (
-    <section className={styles.section} aria-labelledby="capabilities-title">
+    <section className={styles.section} id="production-capabilities" aria-labelledby="capabilities-title">
       <Container>
         <ProductionCapabilitiesReveal>
           <header className={styles.intro}>
@@ -72,7 +71,7 @@ export function ProductionCapabilities() {
             <figure className={styles.mainVisual} data-reveal-item>
               <Image
                 className={styles.image}
-                src="/images/production/capabilities/equipment.webp"
+                src="/images/production/capabilities/equipment-retouched.webp"
                 alt="Производственное оборудование в цехе BALFOR"
                 blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill
@@ -89,7 +88,7 @@ export function ProductionCapabilities() {
             <figure className={styles.secondaryVisual} data-reveal-item>
               <Image
                 className={styles.image}
-                src="/images/production/capabilities/hoses.webp"
+                src="/images/production/capabilities/hoses-retouched.webp"
                 alt="Готовые патрубки на производственных стеллажах BALFOR"
                 blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                 fill

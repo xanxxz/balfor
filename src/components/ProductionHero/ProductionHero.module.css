@@ -46,7 +46,7 @@
   margin-bottom: clamp(26px, 3.4vh, 34px);
   align-items: center;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -63,7 +63,7 @@
 }
 
 .sectionIndex span:nth-child(2) {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .title {
@@ -144,7 +144,7 @@
   min-width: 0;
   padding: 0 clamp(14px, 1.7vw, 22px);
   color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(0.6875rem, 0.82vw, 0.8125rem);
+  font-size: clamp(0.875rem, 0.82vw, 0.9375rem);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -294,7 +294,7 @@
 
   .sectionIndex {
     margin-bottom: 22px;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   .sectionIndex::before {
@@ -326,7 +326,7 @@
 
   .technicalStrip li {
     padding-inline: var(--page-padding) 12px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .technicalStrip li:first-child {

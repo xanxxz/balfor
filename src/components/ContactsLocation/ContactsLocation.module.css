@@ -45,7 +45,7 @@
   margin-bottom: 20px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -91,30 +91,27 @@
 .location a {
   display: inline-flex;
   margin-top: 30px;
-  padding-bottom: 5px;
   align-items: center;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 42%, transparent);
-  color: var(--color-primary-dark);
-  font-size: 0.9375rem;
+  color: var(--color-action);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   gap: 9px;
   transition:
-    color var(--transition-duration) var(--transition-timing),
-    border-color var(--transition-duration) var(--transition-timing);
+    color var(--transition-duration) var(--transition-timing);
 }
 
 .location a span {
-  color: var(--color-accent);
+  color: inherit;
   transition: transform var(--transition-duration) var(--transition-timing);
 }
 
 .location a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-action-hover);
 }
 
-.location a:hover span { transform: translate3d(4px, 0, 0); }
+.location a:hover span,
+.location a:focus-visible span { transform: translate3d(4px, 0, 0); }
 
 .section [data-reveal-ready="true"] [data-reveal-item] {
   opacity: 0;
@@ -145,7 +142,7 @@
 
 @media (max-width: 559px) {
   .section { padding-block: 58px 64px; }
-  .sectionIndex { margin-bottom: 17px; font-size: 0.6875rem; }
+  .sectionIndex { margin-bottom: 17px; font-size: 0.875rem; }
   .sectionIndex::before { width: 24px; }
   .title { font-size: clamp(2.4rem, 10.5vw, 2.85rem); }
   .location { margin-top: 34px; padding: 18px 0 0 18px; }
@@ -160,4 +157,6 @@
     transition: none;
   }
   .location a span { transition: none; }
+  .location a:hover span,
+  .location a:focus-visible span { transform: none; }
 }

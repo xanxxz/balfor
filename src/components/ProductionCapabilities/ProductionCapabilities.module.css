@@ -1,4 +1,5 @@
 .section {
+  scroll-margin-top: calc(var(--header-height) + 20px);
   padding-block: clamp(76px, 7vw, 104px) clamp(92px, 9vw, 128px);
   overflow: clip;
   background: var(--color-background-subtle);
@@ -16,7 +17,7 @@
   margin-bottom: 20px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -112,8 +113,8 @@
 
 .number {
   padding-top: 5px;
-  color: var(--color-accent);
-  font-size: 0.6875rem;
+  color: var(--color-action);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.11em;
 }
@@ -130,8 +131,8 @@
   max-width: 390px;
   margin-top: 8px;
   color: var(--color-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.48;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .section [data-reveal-ready="true"] [data-reveal-item] {
@@ -176,7 +177,7 @@
 
 @media (max-width: 559px) {
   .section { padding-block: 62px 76px; }
-  .sectionIndex { margin-bottom: 17px; font-size: 0.6875rem; }
+  .sectionIndex { margin-bottom: 17px; font-size: 0.875rem; }
   .sectionIndex::before { width: 24px; }
   .title { font-size: clamp(2.35rem, 10.5vw, 2.8rem); }
   .description { font-size: 1rem; }
@@ -188,6 +189,12 @@
   .secondaryList { order: 4; }
   .capabilityList li { padding-block: 19px; }
   .capabilityList h3 { font-size: 1.2rem; }
+}
+
+@media (max-width: 399px) {
+  .title {
+    font-size: clamp(2rem, 9.8vw, 2.4rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

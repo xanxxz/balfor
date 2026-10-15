@@ -1,32 +1,31 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./ProductionGallery.module.css";
 import { ProductionGalleryReveal } from "./ProductionGalleryReveal";
 
 const GALLERY_IMAGES = [
   {
-    src: "/images/production/gallery/essay-machine.webp",
+    src: "/images/production/gallery/essay-machine-retouched.webp",
     alt: "Производственное оборудование BALFOR в цехе",
     className: styles.main,
     sizes: "(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 64vw, 820px",
   },
   {
-    src: "/images/production/gallery/essay-equipment-detail.webp",
+    src: "/images/production/gallery/essay-equipment-detail-retouched.webp",
     alt: "Крупный план производственного оборудования BALFOR",
     className: styles.supportingTop,
     sizes: "(max-width: 559px) calc(100vw - 40px), (max-width: 820px) 46vw, 400px",
   },
   {
-    src: "/images/production/gallery/essay-presses.webp",
+    src: "/images/production/gallery/essay-presses-retouched.webp",
     alt: "Прессовое оборудование в цехе BALFOR",
     className: styles.supportingBottom,
     sizes: "(max-width: 559px) calc(100vw - 40px), (max-width: 820px) 46vw, 400px",
   },
   {
-    src: "/images/production/gallery/essay-workstation.webp",
+    src: "/images/production/gallery/essay-workstation-retouched.webp",
     alt: "Рабочий участок производства BALFOR",
     className: styles.wide,
     sizes: "(max-width: 820px) calc(100vw - 40px), (max-width: 1199px) 92vw, 1240px",
@@ -64,7 +63,7 @@ export function ProductionGallery() {
         <ProductionGalleryReveal>
           <header className={styles.heading}>
             <p className={styles.sectionIndex} data-reveal-item>
-              <span>05</span>
+              <span>06</span>
               <span aria-hidden="true">/</span>
               <span>Производство в деталях</span>
             </p>

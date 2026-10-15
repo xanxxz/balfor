@@ -1,6 +1,6 @@
 .section {
   overflow: hidden;
-  padding-block: clamp(88px, 8vw, 124px);
+  padding-block: clamp(72px, 6vw, 88px) clamp(88px, 8vw, 124px);
   border-top: 1px solid var(--color-border);
   background: var(--color-background);
 }
@@ -18,7 +18,7 @@
   margin-bottom: 22px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -246,5 +246,9 @@
 
   .image {
     transition: none;
+  }
+
+  .item:hover .image {
+    transform: none;
   }
 }

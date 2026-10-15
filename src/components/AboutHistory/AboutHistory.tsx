@@ -1,8 +1,7 @@
-import Image from "next/image";
-
 import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
+import { Image } from "../StaticImage/StaticImage";
 import styles from "./AboutHistory.module.css";
 import { AboutHistoryReveal } from "./AboutHistoryReveal";
 
@@ -163,7 +162,7 @@ export function AboutHistory() {
                 >
                   <Image
                     className={styles.image}
-                    src="/images/about/history/enhanced/2025-07-components-storage-01.webp"
+                    src="/images/about/history/enhanced/2025-07-components-storage-01-clean.webp"
                     alt="Компоненты на стеллажах BALFOR"
                     blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
                     fill

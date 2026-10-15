@@ -1,29 +1,17 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 
-import { ProductionCapabilities } from "@/components/ProductionCapabilities/ProductionCapabilities";
-import { ProductionCta } from "@/components/ProductionCta/ProductionCta";
-import { ProductionGallery } from "@/components/ProductionGallery/ProductionGallery";
-import { ProductionHero } from "@/components/ProductionHero/ProductionHero";
-import { ProductionProcess } from "@/components/ProductionProcess/ProductionProcess";
-import { ProductionVideo } from "@/components/ProductionVideo/ProductionVideo";
-import { createPageMetadata } from "@/lib/seo";
-
-export const metadata: Metadata = createPageMetadata({
-  title: "Производство автокомпонентов",
-  description:
-    "Производство автокомпонентов BALFOR: резиновые смеси, резинометаллические изделия, силиконовые патрубки и технологическая оснастка.",
-  path: "/production",
-});
+import { withBasePath } from "@/lib/public-path";
 
 export default function ProductionPage() {
+  const aboutPath = withBasePath("/about/");
+
   return (
     <main>
-      <ProductionHero />
-      <ProductionVideo />
-      <ProductionCapabilities />
-      <ProductionProcess />
-      <ProductionGallery />
-      <ProductionCta />
+      <meta httpEquiv="refresh" content={`0;url=${aboutPath}`} />
+      <p>
+        Страница производства теперь находится в разделе «О компании».{" "}
+        <Link href="/about">Перейти</Link>
+      </p>
     </main>
   );
 }

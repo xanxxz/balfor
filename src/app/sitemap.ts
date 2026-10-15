@@ -2,7 +2,15 @@ import type { MetadataRoute } from "next";
 
 import { getAbsoluteUrl } from "@/lib/seo";
 
-const publicPages = ["/", "/about", "/production", "/contacts"] as const;
+export const dynamic = "force-static";
+
+const publicPages = [
+  "/",
+  "/about",
+  "/brand",
+  "/contract-production",
+  "/contacts",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicPages.flatMap((path) => {

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { CONTACTS } from "@/lib/contacts";
 import { getAbsoluteUrl, metadataBase } from "@/lib/seo";
+import { withBasePath } from "@/lib/public-path";
 import "@/styles/globals.css";
 
 const onest = localFont({
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   },
   description,
   icons: {
-    icon: "/brand/znak_s.png",
+    icon: withBasePath("/brand/znak_s.png"),
   },
   openGraph: {
     title: "BALFOR",
@@ -78,7 +79,10 @@ const organizationJsonLd = {
     ? {
         "@id": `${organizationUrl}#organization`,
         url: organizationUrl,
-        logo: new URL("/brand/logo_rus_s.png", organizationUrl).toString(),
+        logo: new URL(
+          withBasePath("/brand/logo_rus_s.png"),
+          new URL(organizationUrl).origin,
+        ).toString(),
       }
     : {}),
 };

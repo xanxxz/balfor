@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(68px, 6vw, 88px) clamp(88px, 9vw, 132px);
+  padding-block: clamp(68px, 6vw, 88px) clamp(72px, 6vw, 88px);
   border-top: 1px solid var(--color-border);
   background: var(--color-background);
 }
@@ -35,7 +35,7 @@
   margin-bottom: 20px;
   align-items: center;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -174,7 +174,7 @@
 
 .number {
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   transition: color var(--transition-duration) var(--transition-timing);
@@ -210,21 +210,21 @@
     var(--color-text) 76%,
     var(--color-text-muted)
   );
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   transition: color var(--transition-duration) var(--transition-timing);
 }
 
 .item:hover,
 .item:focus-visible {
   color: var(--color-background);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   outline: none;
 }
 
 .item:hover .number,
 .item:focus-visible .number {
-  color: var(--color-accent);
+  color: var(--color-accent-on-dark);
 }
 
 .item:hover .icon,
@@ -328,9 +328,9 @@
   align-items: center;
   border: 0;
   background: transparent;
-  color: var(--color-primary-dark);
+  color: var(--color-action);
   font-family: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -344,7 +344,7 @@
 
 .actionLink:hover,
 .actionLink:focus-visible {
-  color: var(--color-primary);
+  color: var(--color-action-hover);
 }
 
 .actionLink:hover span,
@@ -353,27 +353,12 @@
 }
 
 .actionLink:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent-ink);
   outline-offset: 5px;
-}
-
-.priceAction {
-  color: var(--color-primary);
-  font-size: 1.0625rem;
-}
-
-.priceAction:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
-
-.priceAction:disabled span {
-  transform: none;
 }
 
 .businessActions {
   display: flex;
-  margin-top: 18px;
   flex-wrap: wrap;
   gap: 16px clamp(28px, 4vw, 56px);
 }
@@ -402,7 +387,7 @@
 
   .description {
     max-width: 400px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -496,5 +481,14 @@
   .description,
   .actionLink span {
     transition: none;
+  }
+
+  .item:hover .icon,
+  .item:focus-visible .icon,
+  .item:hover .image,
+  .item:focus-visible .image,
+  .actionLink:hover span,
+  .actionLink:focus-visible span {
+    transform: none;
   }
 }
