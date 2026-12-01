@@ -19,11 +19,6 @@ export function ContactsLocation() {
         <ProductGroupsReveal>
           <div className={styles.layout}>
             <div className={styles.heading}>
-              <p className={styles.sectionIndex} data-reveal-item>
-                <span>02</span>
-                <span aria-hidden="true">/</span>
-                <span>Адрес</span>
-              </p>
               <h2 className={styles.title} id="location-title" data-reveal-item>
                 Производство в Балаково
               </h2>

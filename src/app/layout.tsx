@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
+import { SiteMotion } from "@/components/SiteDesign/SiteMotion";
 import { CONTACTS } from "@/lib/contacts";
 import { getAbsoluteUrl, metadataBase } from "@/lib/seo";
 import { withBasePath } from "@/lib/public-path";
@@ -36,31 +37,18 @@ const onest = localFont({
   variable: "--font-onest",
 });
 
-const description =
-  "Производство автокомпонентов из резины, силикона и ТЭП. Собственный бренд BALFOR и контрактное производство.";
-
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "BALFOR — производство автокомпонентов",
+    default: "BALFOR — российский производитель автокомпонентов",
     template: "%s | BALFOR",
   },
-  description,
+  applicationName: "BALFOR",
+  category: "manufacturing",
   icons: {
     icon: withBasePath("/brand/znak_s.png"),
   },
-  openGraph: {
-    title: "BALFOR",
-    description,
-    siteName: "BALFOR",
-    locale: "ru_RU",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "BALFOR — производство автокомпонентов",
-    description,
-  },
+  referrer: "strict-origin-when-cross-origin",
   robots: {
     index: true,
     follow: true,
@@ -72,9 +60,24 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "BALFOR",
-  telephone: CONTACTS.phone,
+  legalName: "ООО «БАЛФОР»",
+  telephone: CONTACTS.phoneHref.replace(/^tel:/u, ""),
   email: CONTACTS.email,
-  address: CONTACTS.address,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "ул. Транспортная, д. 10/1",
+    addressLocality: "Балаково",
+    addressRegion: "Саратовская область",
+    addressCountry: "RU",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: CONTACTS.phoneHref.replace(/^tel:/u, ""),
+    email: CONTACTS.email,
+    contactType: "customer service",
+    availableLanguage: "Russian",
+    ...(getAbsoluteUrl("/contacts") ? { url: getAbsoluteUrl("/contacts") } : {}),
+  },
   ...(organizationUrl
     ? {
         "@id": `${organizationUrl}#organization`,
@@ -102,6 +105,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           }}
         />
         <Header />
+        <SiteMotion />
         {children}
         <Footer />
       </body>

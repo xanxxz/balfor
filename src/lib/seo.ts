@@ -34,35 +34,36 @@ export const metadataBase =
     : undefined);
 
 type PageMetadataOptions = Readonly<{
-  absoluteTitle?: boolean;
-  description: string;
+  description?: string;
+  image?: Readonly<{ height: number; path: `/${string}`; width: number }>;
   path: `/${string}` | "/";
   title: string;
 }>;
 
 export function getAbsoluteUrl(path: `/${string}` | "/") {
-  const relativePath = path.replace(/^\/+/, "");
+  const normalizedPath =
+    path !== "/" && !path.endsWith("/") && !/\.[^/]+$/u.test(path)
+      ? `${path}/`
+      : path;
+  const relativePath = normalizedPath.replace(/^\/+/, "");
   return siteUrl ? new URL(relativePath, siteUrl).toString() : null;
 }
 
 export function createPageMetadata({
-  absoluteTitle = false,
   description,
+  image,
   path,
   title,
 }: PageMetadataOptions): Metadata {
   const canonical = getAbsoluteUrl(path);
-  const socialImage = getAbsoluteUrl(
-    "/images/production/production-hero-equipment.webp",
-  );
-  const socialTitle = absoluteTitle ? title : `${title} | BALFOR`;
-
+  const socialImagePath = image?.path ?? "/images/production/production-hero-equipment.webp";
+  const socialImage = getAbsoluteUrl(socialImagePath);
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title,
     description,
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
-      title: socialTitle,
+      title,
       description,
       url: canonical ?? undefined,
       siteName: "BALFOR",
@@ -72,16 +73,16 @@ export function createPageMetadata({
         ? [
             {
               url: socialImage,
-              width: 1800,
-              height: 1350,
-              alt: "Производственное оборудование в цехе BALFOR",
+              width: image?.width ?? 1800,
+              height: image?.height ?? 1350,
+              alt: "Производство BALFOR",
             },
           ]
         : undefined,
     },
     twitter: {
       card: socialImage ? "summary_large_image" : "summary",
-      title: socialTitle,
+      title,
       description,
       images: socialImage ? [socialImage] : undefined,
     },

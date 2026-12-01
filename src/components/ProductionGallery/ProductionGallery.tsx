@@ -3,7 +3,6 @@ import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 import { Container } from "../Container/Container";
 import { Image } from "../StaticImage/StaticImage";
 import styles from "./ProductionGallery.module.css";
-import { ProductionGalleryReveal } from "./ProductionGalleryReveal";
 
 const GALLERY_IMAGES = [
   {
@@ -38,7 +37,6 @@ function GalleryFigure({ image }: Readonly<{ image: GalleryImage }>) {
   return (
     <figure
       className={`${styles.item} ${image.className}`}
-      data-reveal-item
     >
       <div className={styles.frame}>
         <Image
@@ -60,32 +58,20 @@ export function ProductionGallery() {
   return (
     <section className={styles.section} aria-labelledby="production-gallery-title">
       <Container>
-        <ProductionGalleryReveal>
-          <header className={styles.heading}>
-            <p className={styles.sectionIndex} data-reveal-item>
-              <span>06</span>
-              <span aria-hidden="true">/</span>
-              <span>Производство в деталях</span>
-            </p>
-            <h2
-              className={styles.title}
-              id="production-gallery-title"
-              data-reveal-item
-            >
-              Производство крупным планом
-            </h2>
-            <p className={styles.description} data-reveal-item>
-              Реальные кадры производственных площадок, оборудования и
-              продукции BALFOR.
-            </p>
-          </header>
+        <header className={styles.heading}>
+          <h2
+            className={styles.title}
+            id="production-gallery-title"
+          >
+            Производство крупным планом
+          </h2>
+        </header>
 
-          <div className={styles.gallery}>
-            {GALLERY_IMAGES.map((image) => (
-              <GalleryFigure image={image} key={image.src} />
-            ))}
-          </div>
-        </ProductionGalleryReveal>
+        <div className={styles.gallery}>
+          {GALLERY_IMAGES.map((image) => (
+            <GalleryFigure image={image} key={image.src} />
+          ))}
+        </div>
       </Container>
     </section>
   );

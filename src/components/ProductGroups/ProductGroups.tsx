@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { brandCopy } from "@/lib/customer-copy";
+import { CooperationLink } from "../CooperationLink/CooperationLink";
 
 import { Container } from "../Container/Container";
 import { Image } from "../StaticImage/StaticImage";
-import { CooperationLink } from "../CooperationLink/CooperationLink";
 import styles from "./ProductGroups.module.css";
-import { ProductGroupsReveal } from "./ProductGroupsReveal";
 
 type IconType =
   | "engine"
@@ -18,88 +18,14 @@ type IconType =
   | "fuel"
   | "body";
 
-type ProductGroup = Readonly<{
-  number: string;
-  name: string;
-  description: string;
-  icon: IconType;
-  image: string;
-}>;
-
-const productGroups = [
-  {
-    number: "01",
-    name: "Двигатель",
-    description: "Сальники коленвала, прокладки, ремни ГРМ",
-    icon: "engine",
-    image: "/images/products/engine.webp",
-  },
-  {
-    number: "02",
-    name: "Трансмиссия",
-    description: "Сальники КПП, полуосей, редукторов, ШРУСы",
-    icon: "transmission",
-    image: "/images/products/transmission.webp",
-  },
-  {
-    number: "03",
-    name: "Подвеска",
-    description:
-      "Сайлентблоки, втулки стабилизатора, стойки, опоры амортизаторов",
-    icon: "suspension",
-    image: "/images/products/suspension.webp",
-  },
-  {
-    number: "04",
-    name: "Опоры двигателя / КПП",
-    description: "Подушки, кронштейны",
-    icon: "mount",
-    image: "/images/products/engine-mount.webp",
-  },
-  {
-    number: "05",
-    name: "Рулевое управление",
-    description: "Пыльники рейки, наконечников, шарниры тяг",
-    icon: "steering",
-    image: "/images/products/steering.webp",
-  },
-  {
-    number: "06",
-    name: "Тормозная система",
-    description: "Шланги, ремкомплекты суппортов, пыльники",
-    icon: "brake",
-    image: "/images/products/brakes.webp",
-  },
-  {
-    number: "07",
-    name: "Система охлаждения",
-    description: "Патрубки, шланги печки и радиатора",
-    icon: "cooling",
-    image: "/images/products/cooling.webp",
-  },
-  {
-    number: "08",
-    name: "Система впуска / выпуска",
-    description: "Патрубки сапуна, глушителя, воздушного фильтра",
-    icon: "exhaust",
-    image: "/images/products/intake-exhaust.webp",
-  },
-  {
-    number: "09",
-    name: "Топливная система",
-    description: "Шланги бензопровода, патрубки горловины",
-    icon: "fuel",
-    image: "/images/products/fuel.webp",
-  },
-  {
-    number: "10",
-    name: "Элементы кузова и остекления",
-    description: "Заглушки, уплотнители, бархотки, втулки капота",
-    icon: "body",
-    image: "/images/products/body.webp",
-  },
-] as const satisfies readonly ProductGroup[];
-
+const icons = [
+  "engine", "transmission", "suspension", "mount", "steering",
+  "brake", "cooling", "exhaust", "fuel", "body",
+] as const satisfies readonly IconType[];
+const imageNames = [
+  "engine", "transmission", "suspension", "engine-mount", "steering",
+  "brakes", "cooling", "intake-exhaust", "fuel", "body",
+] as const;
 function TechnicalIcon({ type }: Readonly<{ type: IconType }>) {
   return (
     <svg
@@ -183,65 +109,39 @@ function TechnicalIcon({ type }: Readonly<{ type: IconType }>) {
 
 export function ProductGroups() {
   return (
-    <section className={styles.section} aria-labelledby="product-groups-title">
+    <section className={styles.section} id="product-groups" aria-labelledby="product-groups-title">
       <Container>
-        <ProductGroupsReveal>
-          <div className={styles.headingRow}>
-            <div className={styles.headingPrimary}>
-              <p className={styles.sectionIndex}>
-                <span>02</span>
-                <span aria-hidden="true">/</span>
-                <span>Продукция</span>
-              </p>
-              <h2 className={styles.title} id="product-groups-title">
-                Автокомпоненты для основных систем автомобиля
-              </h2>
-            </div>
-            <p className={styles.intro}>
-              Производим резиновые, резинометаллические, силиконовые и другие
-              автокомпоненты для ключевых узлов автомобиля.
-            </p>
-          </div>
+        <h2 className={styles.title} id="product-groups-title">
+          Автокомпоненты для основных систем автомобиля
+        </h2>
 
-          <ol className={styles.grid}>
-            {productGroups.map((group) => (
-              <li className={styles.item} key={group.number} tabIndex={0}>
-                <Image
-                  className={styles.image}
-                  src={group.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1200px) 20vw, (min-width: 560px) 50vw, 100vw"
-                />
-                <span className={styles.imageOverlay} aria-hidden="true" />
-                <div className={styles.itemTop}>
-                  <span className={styles.number}>{group.number}</span>
-                  <TechnicalIcon type={group.icon} />
-                </div>
-                <div className={styles.itemContent}>
-                  <h3 className={styles.name}>{group.name}</h3>
-                  <p className={styles.description}>{group.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <ul className={styles.grid}>
+          {brandCopy.categories.map(([name, description], index) => (
+            <li className={styles.item} key={name}>
+              <Image
+                className={styles.image}
+                src={`/images/products/${imageNames[index]}.webp`}
+                alt=""
+                fill
+                sizes="(min-width: 1200px) 20vw, (min-width: 560px) 50vw, 100vw"
+              />
+              <TechnicalIcon type={icons[index]} />
+              <div className={styles.itemCopy}>
+                <h3 className={styles.name}>{name}</h3>
+                <p className={styles.description}>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-          <div className={styles.actions}>
-            <div className={styles.businessActions}>
-              <CooperationLink
-                className={styles.actionLink}
-                interest="dealer"
-              >
-                Условия для дистрибьюторов
-                <span aria-hidden="true">→</span>
-              </CooperationLink>
-              <Link className={styles.actionLink} href="/contract-production">
-                Производство под вашим брендом
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </ProductGroupsReveal>
+        <div className={styles.actions}>
+          <CooperationLink className={styles.actionLink} interest="dealer">
+            Условия для дистрибьюторов <span aria-hidden="true">→</span>
+          </CooperationLink>
+          <Link className={styles.actionLink} href="/contract-production">
+            Производство под вашим брендом <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </Container>
     </section>
   );

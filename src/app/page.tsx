@@ -1,31 +1,14 @@
-import { ContactSection } from "@/components/ContactSection/ContactSection";
-import { Gallery } from "@/components/Gallery/Gallery";
-import { Hero } from "@/components/Hero/Hero";
-import { ProductionTeaser } from "@/components/ProductionTeaser/ProductionTeaser";
-import { ProductionVideo } from "@/components/ProductionVideo/ProductionVideo";
+import { HomePage } from "@/components/SiteDesign/SiteDesign";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  absoluteTitle: true,
-  title: "BALFOR — производство автокомпонентов",
-  description:
-    "BALFOR производит автокомпоненты, резиновые и резинометаллические изделия, силиконовые патрубки и рукава. Дистрибьюторство и контрактное производство.",
+  title: "Автокомпоненты BALFOR: резина, силикон, ТЭП",
   path: "/",
+  description:
+    "Российское производство BALFOR в Балаково: автокомпоненты из резины, силикона и ТЭП, продукция собственного бренда и контрактные заказы.",
+  image: { path: "/images/production/production-hero-equipment.webp", width: 1800, height: 1350 },
 });
 
-export default function HomePage() {
-  return (
-    <main>
-      <Hero />
-      <ProductionTeaser />
-      <ProductionVideo
-        videoSrc="/videos/balfor-home.mp4"
-        posterSrc="/images/production/video/balfor-home-video-poster-detail.webp"
-        muted
-        durationLabel="01:25"
-      />
-      <Gallery />
-      <ContactSection sectionNumber="05" />
-    </main>
-  );
+export default function Page() {
+  return <HomePage />;
 }

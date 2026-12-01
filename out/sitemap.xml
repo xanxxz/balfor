@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-<loc>https://xanxxz.github.io/balfor/</loc>
+<loc>https://bal-for.ru/</loc>
 </url>
 <url>
-<loc>https://xanxxz.github.io/balfor/about</loc>
+<loc>https://bal-for.ru/about/</loc>
 </url>
 <url>
-<loc>https://xanxxz.github.io/balfor/brand</loc>
+<loc>https://bal-for.ru/brand/</loc>
 </url>
 <url>
-<loc>https://xanxxz.github.io/balfor/contract-production</loc>
+<loc>https://bal-for.ru/contract-production/</loc>
 </url>
 <url>
-<loc>https://xanxxz.github.io/balfor/contacts</loc>
+<loc>https://bal-for.ru/contacts/</loc>
+</url>
+<url>
+<loc>https://bal-for.ru/privacy/</loc>
+</url>
+<url>
+<loc>https://bal-for.ru/personal-data-consent/</loc>
 </url>
 </urlset>

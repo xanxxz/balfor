@@ -1,28 +1,14 @@
-import type { Metadata } from "next";
-
-import { ContactSection } from "@/components/ContactSection/ContactSection";
-import { ContactsIntro } from "@/components/ContactsIntro/ContactsIntro";
-import { ContactsLocation } from "@/components/ContactsLocation/ContactsLocation";
+import { ContactsPage } from "@/components/SiteDesign/SiteDesign";
 import { createPageMetadata } from "@/lib/seo";
+import { CONTACTS } from "@/lib/contacts";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Контакты",
-  description:
-    "Контакты BALFOR: телефон, email, адрес производства в Балаково и форма для обсуждения сотрудничества.",
+export const metadata = createPageMetadata({
+  title: "Контакты производителя",
   path: "/contacts",
+  description: `Свяжитесь с BALFOR: телефон ${CONTACTS.phone}, email ${CONTACTS.email}. Адрес производства: ${CONTACTS.address}.`,
+  image: { path: "/images/gallery/balfor-workshop.webp", width: 1400, height: 1000 },
 });
 
-export default function ContactsPage() {
-  return (
-    <main>
-      <ContactsIntro />
-      <ContactsLocation />
-      <ContactSection
-        description="Оставьте имя и телефон — свяжемся с вами и обсудим задачу."
-        sectionNumber="03"
-        title="Оставить заявку"
-        variant="contacts"
-      />
-    </main>
-  );
+export default function Page() {
+  return <ContactsPage />;
 }

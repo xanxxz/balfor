@@ -10,14 +10,16 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { Container } from "../Container/Container";
 import { scheduleCooperationScroll } from "../CooperationLink/CooperationLink";
-import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
-import { CONTACTS } from "../../lib/contacts";
+import { withBasePath } from "@/lib/public-path";
+import { CONTACTS } from "@/lib/contacts";
+import content from "@/content/balfor.json";
 import styles from "./ContactSection.module.css";
 
 const interestOptions = [
@@ -28,6 +30,8 @@ const interestOptions = [
 
 const isContactFormEnabled =
   process.env.NEXT_PUBLIC_CONTACT_FORM_ENABLED !== "false";
+const subscribeToHydration = () => () => {};
+const contactEndpoint = withBasePath("/api/contact");
 
 type InterestValue = (typeof interestOptions)[number]["value"];
 type FieldName = "name" | "phone" | "interest" | "consentData" | "consentPrivacy";
@@ -43,6 +47,7 @@ type ContactSectionProps = Readonly<{
 }>;
 
 type InterestDropdownProps = Readonly<{
+  disabled: boolean;
   error?: string;
   value: InterestValue | "";
   onChange: (value: InterestValue) => void;
@@ -237,7 +242,7 @@ function validateForm(data: FormData, interest: InterestValue | ""): FieldErrors
   return errors;
 }
 
-function InterestDropdown({ error, value, onChange }: InterestDropdownProps) {
+function InterestDropdown({ disabled, error, value, onChange }: InterestDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -322,18 +327,27 @@ function InterestDropdown({ error, value, onChange }: InterestDropdownProps) {
   }
 
   return (
-    <div className={styles.dropdown} ref={rootRef}>
+    <div
+      className={styles.dropdown}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setIsOpen(false);
+        }
+      }}
+      ref={rootRef}
+    >
       <label id={labelId} htmlFor={`${listboxId}-trigger`}>
         Что вас интересует?
       </label>
       <button
-        aria-controls={listboxId}
+        aria-controls={isOpen ? listboxId : undefined}
         aria-describedby={error ? "contact-interest-error" : undefined}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-invalid={Boolean(error)}
         aria-labelledby={`${labelId} ${listboxId}-value`}
         className={styles.selectTrigger}
+        disabled={disabled}
         id={`${listboxId}-trigger`}
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
@@ -375,22 +389,41 @@ function InterestDropdown({ error, value, onChange }: InterestDropdownProps) {
   );
 }
 
+function ContactLinks() {
+  return (
+    <div className={styles.contactLinks}>
+      <a className={styles.contactPhone} href={CONTACTS.phoneHref}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-1.5 2a14 14 0 0 1-7.5-7.5L9 8 7 3Z" />
+        </svg>
+        {CONTACTS.phone}
+      </a>
+      <a className={styles.contactEmail} href={CONTACTS.emailHref}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m4 7 8 6 8-6" />
+        </svg>
+        {CONTACTS.email}
+      </a>
+    </div>
+  );
+}
+
 export function ContactSection({
-  description =
-    "Оставьте контакты — свяжемся с вами и обсудим дистрибьюторство, контрактное производство или интересующие группы продукции.",
   defaultInterest,
-  sectionNumber = "06",
-  title = "Обсудим сотрудничество",
+  title = content.labels.form,
   variant = "default",
 }: ContactSectionProps = {}) {
+  const isHydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [interest, setInterest] = useState<InterestValue | "">("");
+  const [interest, setInterest] = useState<InterestValue | "">(defaultInterest ?? "");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const phoneCaretRef = useRef<number | null>(null);
+  const requestPending = useRef(false);
 
   const handleInterestChange = useCallback((value: InterestValue | "") => {
     setInterest(value);
@@ -422,6 +455,10 @@ export function ContactSection({
     value: string,
     forceValidation = false,
   ) {
+    if (submissionState === "success") {
+      return;
+    }
+
     setErrors((currentErrors) => {
       if (!forceValidation && !currentErrors[field]) {
         return currentErrors;
@@ -470,7 +507,7 @@ export function ContactSection({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (isSubmitting) {
+    if (!isHydrated || !isContactFormEnabled || requestPending.current) {
       return;
     }
 
@@ -481,19 +518,21 @@ export function ContactSection({
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setSubmissionState("idle");
+      const firstField = Object.keys(nextErrors)[0];
+      const field = firstField === "interest"
+        ? form.querySelector('[role="combobox"]')
+        : form.elements.namedItem(firstField);
+      if (field instanceof HTMLElement) field.focus();
       return;
     }
 
-    if (!isContactFormEnabled) {
-      return;
-    }
-
+    requestPending.current = true;
     setErrors({});
     setSubmissionState("idle");
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -506,7 +545,8 @@ export function ContactSection({
         }),
       });
 
-      if (!response.ok) {
+      const result: { ok?: unknown } | null = response.ok ? await response.json() : null;
+      if (result?.ok !== true) {
         throw new Error("Contact request failed");
       }
 
@@ -518,6 +558,7 @@ export function ContactSection({
     } catch {
       setSubmissionState("error");
     } finally {
+      requestPending.current = false;
       setIsSubmitting(false);
     }
   }
@@ -529,42 +570,39 @@ export function ContactSection({
       }`}
       id="cooperation"
       aria-labelledby="contact-section-title"
+      data-copy-source="user-approved"
     >
       <Suspense fallback={null}>
         <InterestParamSync defaultInterest={defaultInterest} onChange={handleInterestChange} />
       </Suspense>
       <Container>
-        <ProductGroupsReveal>
           <div className={styles.panel}>
-            <div className={styles.info}>
-              <p className={styles.sectionIndex}>
-                <span>{sectionNumber}</span>
-                <span aria-hidden="true">/</span>
-                <span>Сотрудничество</span>
-              </p>
+            <div className={styles.info} data-reveal={0}>
               <h2 className={styles.title} id="contact-section-title">
                 {title}
               </h2>
-              <p className={styles.intro}>{description}</p>
-              <address className={styles.contacts}>
-                <a href={CONTACTS.phoneHref}>{CONTACTS.phone}</a>
-                <a href={CONTACTS.emailHref}>{CONTACTS.email}</a>
-              </address>
+              <ContactLinks />
             </div>
 
-            <div className={styles.formPanel} data-cooperation-form-panel>
-              {submissionState === "success" ? (
-                <div className={styles.success} aria-live="polite">
+            <div className={styles.formPanel} data-cooperation-form-panel data-reveal={1}>
+              {submissionState === "success" && (
+                <div className={styles.success} tabIndex={-1} ref={(node) => node?.focus({ preventScroll: true })}>
                   <p className={styles.successIndex}>Заявка принята</p>
                   <h3>Спасибо! Заявка отправлена.</h3>
                   <p>
                     Мы получили ваши контакты и свяжемся с вами по указанному
                     телефону.
                   </p>
-                  <a href={CONTACTS.phoneHref}>{CONTACTS.phone}</a>
                 </div>
-              ) : (
-                <form className={styles.form} noValidate onSubmit={handleSubmit}>
+              )}
+              <form
+                action={contactEndpoint}
+                className={styles.form}
+                inert={submissionState === "success"}
+                method="post"
+                noValidate
+                onSubmit={handleSubmit}
+              >
                   <div className={styles.field}>
                     <label htmlFor="contact-name">Имя</label>
                     <input
@@ -610,6 +648,7 @@ export function ContactSection({
 
                   <div className={styles.field}>
                     <InterestDropdown
+                      disabled={!isHydrated}
                       error={errors.interest}
                       onChange={handleInterestChange}
                       value={interest}
@@ -641,10 +680,11 @@ export function ContactSection({
                         aria-invalid={Boolean(errors.consentData)}
                         id="contact-consent-data"
                         name="consentData"
+                        required
                         type="checkbox"
                       />
                       <label htmlFor="contact-consent-data">
-                        Я даю{" "}
+                        Даю{" "}
                         <Link href="/personal-data-consent">
                           согласие на обработку персональных данных
                         </Link>
@@ -669,10 +709,12 @@ export function ContactSection({
                         aria-invalid={Boolean(errors.consentPrivacy)}
                         id="contact-consent-privacy"
                         name="consentPrivacy"
+                        required
                         type="checkbox"
                       />
                       <label htmlFor="contact-consent-privacy">
-                        Я ознакомлен с <Link href="/privacy">Политикой конфиденциальности</Link>
+                        Я ознакомлен с{" "}
+                        <Link href="/privacy">Политикой обработки персональных данных</Link>
                       </label>
                       {errors.consentPrivacy && (
                         <p
@@ -685,32 +727,30 @@ export function ContactSection({
                     </div>
                   </div>
 
-                  {submissionState === "error" && (
-                    <p className={styles.formError} aria-live="polite">
-                      Не удалось отправить заявку. Попробуйте ещё раз или
-                      свяжитесь с нами по телефону {CONTACTS.phone}.
-                    </p>
-                  )}
-
-                  {!isContactFormEnabled && (
-                    <p className={styles.formNotice} role="status">
-                      Отправка формы временно недоступна. Свяжитесь с нами по
-                      телефону или почте, указанным рядом.
-                    </p>
-                  )}
-
                   <button
+                    aria-busy={isSubmitting}
                     className={styles.submitButton}
-                    disabled={!isContactFormEnabled || isSubmitting}
+                    disabled={!isHydrated || !isContactFormEnabled || isSubmitting}
                     type="submit"
                   >
                     {isSubmitting ? "Отправляем…" : "Отправить заявку"}
                   </button>
-                </form>
-              )}
+
+                  <div className={styles.formStatus} aria-live="polite">
+                    {submissionState === "error" && (
+                      <p className={styles.formError}>
+                        Не удалось отправить заявку. Попробуйте ещё раз.
+                      </p>
+                    )}
+                    {isContactFormEnabled ? (
+                      <noscript><p className={styles.formNotice}>Отправка формы временно недоступна.</p></noscript>
+                    ) : (
+                      <p className={styles.formNotice}>Отправка формы временно недоступна.</p>
+                    )}
+                  </div>
+              </form>
             </div>
           </div>
-        </ProductGroupsReveal>
       </Container>
     </section>
   );

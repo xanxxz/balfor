@@ -10,6 +10,8 @@ const publicPages = [
   "/brand",
   "/contract-production",
   "/contacts",
+  "/privacy",
+  "/personal-data-consent",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

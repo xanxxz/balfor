@@ -21,11 +21,6 @@ export function ProductionTeaser() {
           <div className={styles.frame}>
             <div className={styles.content}>
               <div className={styles.heading}>
-                <p className={styles.sectionIndex}>
-                  <span>02</span>
-                  <span aria-hidden="true">/</span>
-                  <span>Производство</span>
-                </p>
                 <h2 className={styles.title} id="production-teaser-title">
                   Производство автокомпонентов
                 </h2>

@@ -142,7 +142,6 @@ export function BrandHoseCarousel({ className }: BrandHoseCarouselProps) {
       </div>
 
       <div className={styles.controls}>
-        <p className={styles.galleryNote}>Изделия и работа с ними — реальные кадры производства BALFOR</p>
         <div className={styles.arrows}>
           <button
             className={styles.arrowButton}

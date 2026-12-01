@@ -1,56 +1,42 @@
 import Link from "next/link";
 
-import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
-
+import { homeCopy } from "@/lib/customer-copy";
 import { Container } from "../Container/Container";
 import { Image } from "../StaticImage/StaticImage";
-import { CooperationLink } from "../CooperationLink/CooperationLink";
 import styles from "./Hero.module.css";
+
+const directions = [
+  { href: "/brand", label: homeCopy.brand },
+  { href: "/contract-production", label: homeCopy.contract },
+] as const;
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title" data-enter>
       <Container>
-        <div className={styles.inner}>
-          <div className={styles.content}>
-            <p className={styles.eyebrow}>Российское производство BALFOR</p>
+        <div className={styles.layout}>
+          <div className={styles.intro}>
             <h1 className={styles.title} id="hero-title">
-              Производство автокомпонентов
+              <span>Производство</span>{" "}
+              <span>автокомпонентов</span>
             </h1>
-            <p className={styles.description}>
-              Производим автокомпоненты из резины, силикона и ТЭП под брендом
-              BALFOR и по контрактным заказам.
-            </p>
-
-            <div className={styles.actions}>
-              <CooperationLink className={styles.primaryAction}>
-                Обсудить сотрудничество
-              </CooperationLink>
-              <Link className={styles.secondaryAction} href="/about#production-capabilities">
-                О производстве
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <ul className={styles.directions} aria-label="Направления работы BALFOR" data-enter-lead>
+              {directions.map(({ label, href }) => (
+                <li key={href}><Link className={styles.direction} href={href}>{label}</Link></li>
+              ))}
+            </ul>
           </div>
 
-          <div className={styles.visual}>
+          <figure className={styles.visual} data-enter-media>
             <Image
               className={styles.image}
-              src="/images/home/hero-production-balfor-retouched.webp"
-              alt="Реальная литьевая машина в производственном цехе BALFOR"
-              blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
+              src="/images/production/gallery/essay-presses-retouched.webp"
+              alt="Прессовое оборудование в производственном цехе BALFOR"
+              sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1440px) 48vw, 650px"
               fill
-              placeholder="blur"
               preload
-              sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1399px) 48vw, 650px"
             />
-            <span className={styles.visualIndex}>01 / BALFOR</span>
-          </div>
-
-          <ul className={styles.markers} aria-label="Направления работы BALFOR">
-            <li><Link href="/brand">Собственный бренд BALFOR</Link></li>
-            <li><Link href="/contract-production">Контрактное производство</Link></li>
-          </ul>
+          </figure>
         </div>
       </Container>
     </section>

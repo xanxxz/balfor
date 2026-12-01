@@ -1,4 +1,5 @@
 User-Agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://xanxxz.github.io/balfor/sitemap.xml
+Sitemap: https://bal-for.ru/sitemap.xml

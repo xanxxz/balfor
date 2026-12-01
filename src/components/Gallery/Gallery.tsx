@@ -2,13 +2,12 @@ import { IMAGE_PLACEHOLDER_NEUTRAL } from "@/lib/image-placeholders";
 
 import { Container } from "../Container/Container";
 import { Image } from "../StaticImage/StaticImage";
-import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
 import styles from "./Gallery.module.css";
 
 const images = [
   {
-    src: "/images/production/gallery/essay-presses-retouched.webp",
-    alt: "Прессовое оборудование в производственном цехе BALFOR",
+    src: "/images/production/gallery/essay-machine-retouched.webp",
+    alt: "Жёлтый пресс в производственном цехе BALFOR",
     className: styles.workshop,
     sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 55vw",
   },
@@ -19,8 +18,8 @@ const images = [
     sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
   },
   {
-    src: "/images/production/video/candidate-silicone-hoses.webp",
-    alt: "Силиконовые патрубки BALFOR в производственном цехе",
+    src: "/images/brand/balfor-purple-hoses-video-38-5.webp",
+    alt: "Фиолетовые силиконовые патрубки BALFOR на производственной стойке",
     className: styles.siliconeHoses,
     sizes: "(max-width: 767px) calc(50vw - 28px), (max-width: 1023px) 25vw, 23vw",
   },
@@ -33,7 +32,7 @@ const images = [
   {
     src: "/images/gallery/balfor-production-line-retouched.webp",
     alt: "Литьевое оборудование и рабочий участок в цехе BALFOR",
-    className: styles.packaging,
+    className: styles.productionLine,
     sizes: "(max-width: 767px) calc(100vw - 40px), (max-width: 1439px) 92vw, 1320px",
   },
 ] as const;
@@ -42,39 +41,28 @@ export function Gallery() {
   return (
     <section className={styles.section} aria-labelledby="gallery-title">
       <Container>
-        <ProductGroupsReveal>
-          <header className={styles.heading}>
-            <div>
-              <p className={styles.sectionIndex}>
-                <span>04</span>
-                <span aria-hidden="true">/</span>
-                <span>Галерея</span>
-              </p>
-              <h2 className={styles.title} id="gallery-title">
-                Производство в деталях
-              </h2>
-            </div>
-            <p className={styles.intro}>
-              Оборудование, производственные процессы и автокомпоненты BALFOR.
-            </p>
-          </header>
+        <h2 className={styles.title} id="gallery-title">
+          Производство в деталях
+        </h2>
 
-          <div className={styles.gallery}>
-            {images.map((image) => (
-              <figure className={`${styles.item} ${image.className}`} key={image.src}>
-                <Image
-                  className={styles.image}
-                  src={image.src}
-                  alt={image.alt}
-                  blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
-                  fill
-                  placeholder="blur"
-                  sizes={image.sizes}
-                />
-              </figure>
-            ))}
-          </div>
-        </ProductGroupsReveal>
+        <div className={styles.gallery}>
+          {images.map((image) => (
+            <figure
+              className={`${styles.item} ${image.className}`}
+              key={image.src}
+            >
+              <Image
+                className={styles.image}
+                src={image.src}
+                alt={image.alt}
+                blurDataURL={IMAGE_PLACEHOLDER_NEUTRAL}
+                fill
+                placeholder="blur"
+                sizes={image.sizes}
+              />
+            </figure>
+          ))}
+        </div>
       </Container>
     </section>
   );
