@@ -60,7 +60,7 @@ export function HomePage() {
       <div className={s.heroCopy} data-reveal={0}><h1>{content.labels.production}</h1><DirectionLinks /></div>
       <div className={s.heroVisual} data-reveal={2}><Picture priority src="/images/production/production-hero-equipment.webp" alt={content.labels.production} /></div>
     </div></section>
-    <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-home.mp4" posterSrc="/images/production/video/balfor-home-video-poster-detail.webp" muted />
+    <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-home.mp4" posterSrc="/images/video-covers/home-real-frame.webp" muted />
     <section className={s.photoSection} aria-label={content.labels.production}><div className={`${s.container} ${s.photoMosaic}`}>
       <Picture src="/images/gallery/balfor-formed-products.webp" reveal={0} />
       <Picture src="/images/gallery/balfor-production-line-retouched.webp" reveal={1} />
@@ -174,7 +174,7 @@ export function AboutPage() {
       <div className={s.aboutIntroGrid}><div data-reveal={1}>{content.about.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><Picture priority reveal={2} src="/images/design/equipment-retouched.webp" alt={content.labels.production} className={s.aboutIntroPhoto} /></div>
     </div></section>
     <section className={s.mission}><div className={`${s.container} ${s.missionInner}`}><h2 data-reveal={0}>{content.about.missionTitle}</h2><p data-reveal={1}>{content.about.mission}</p></div></section>
-    <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-about.mp4" posterSrc="/images/about/balfor-about-video-poster-clean.webp" />
+    <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-about.mp4" posterSrc="/images/video-covers/about-real-frame.webp" />
     <ProductionProcess /><ContactEntry />
   </main>;
 }
