@@ -39,8 +39,12 @@ export function Icon({ name, className = '' }: { name: string; className?: strin
   return <svg className={className} width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{drawings[name] || drawings.material}</svg>;
 }
 
-export function Picture({ src, alt = '', className = '', priority = false, contain = false, reveal }: { src: string; alt?: string; className?: string; priority?: boolean; contain?: boolean; reveal?: number }) {
-  return <div className={`${s.picture} ${contain ? s.contain : ''} ${className}`} data-reveal={reveal}><Image src={src} alt={alt} width={1600} height={1100} priority={priority} sizes="(max-width: 760px) 100vw, 60vw" /></div>;
+const splitPhotoSizes = '(max-width: 760px) 92vw, (max-width: 1432px) 46vw, 640px';
+const heroPhotoSizes = '(max-width: 900px) 92vw, 750px';
+const productPhotoSizes = '(max-width: 760px) 44vw, (max-width: 1199px) 29vw, 250px';
+
+export function Picture({ src, alt = '', className = '', priority = false, contain = false, reveal, sizes = splitPhotoSizes }: { src: string; alt?: string; className?: string; priority?: boolean; contain?: boolean; reveal?: number; sizes?: string }) {
+  return <div className={`${s.picture} ${contain ? s.contain : ''} ${className}`} data-reveal={reveal}><Image src={src} alt={alt} width={1600} height={1100} preload={priority} sizes={sizes} /></div>;
 }
 
 function DirectionLinks() {
@@ -50,7 +54,7 @@ function DirectionLinks() {
   </div>;
 }
 
-export function ContactEntry({ defaultInterest }: { defaultInterest?: 'dealer' | 'contract' | 'products' } = {}) {
+export function ContactEntry({ defaultInterest }: { defaultInterest?: 'dealer' | 'contract' } = {}) {
   return <ContactSection title={content.labels.form} defaultInterest={defaultInterest} />;
 }
 
@@ -58,13 +62,13 @@ export function HomePage() {
   return <main id="main-content">
     <section className={`${s.hero} ${s.homeHero}`}><div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy} data-reveal={0}><h1>{content.labels.production}</h1><DirectionLinks /></div>
-      <div className={s.heroVisual} data-reveal={2}><Picture priority src="/images/production/production-hero-equipment.webp" alt={content.labels.production} /></div>
+      <div className={s.heroVisual} data-reveal={2}><Picture priority sizes={heroPhotoSizes} src="/images/production/production-hero-equipment.webp" alt={content.labels.production} /></div>
     </div></section>
     <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-home.mp4" posterSrc="/images/video-covers/home-real-frame.webp" muted />
     <section className={s.photoSection} aria-label={content.labels.production}><div className={`${s.container} ${s.photoMosaic}`}>
-      <Picture src="/images/gallery/balfor-formed-products.webp" reveal={0} />
-      <Picture src="/images/gallery/balfor-production-line-retouched.webp" reveal={1} />
-      <Picture src="/images/brand/balfor-purple-hoses-video-38-5.webp" reveal={2} />
+      <Picture src="/images/gallery/balfor-formed-products.webp" alt="Готовые автокомпоненты BALFOR" sizes="(max-width: 760px) 44vw, 420px" reveal={0} />
+      <Picture src="/images/gallery/balfor-production-line-retouched.webp" alt="Производственная линия на предприятии «Балфор»" sizes="(max-width: 760px) 44vw, 510px" reveal={1} />
+      <Picture src="/images/brand/balfor-purple-hoses-video-38-5.webp" alt="Фиолетовые силиконовые патрубки BALFOR" sizes="(max-width: 760px) 92vw, 560px" reveal={2} />
     </div></section>
     <ContactEntry />
   </main>;
@@ -74,7 +78,7 @@ function ProductGroups() {
   return <section className={`${s.section} ${s.productsSection}`}><div className={s.container}>
     <div className={s.sectionHeading} data-reveal={0}><h2>{content.brand.categoriesTitle}</h2></div>
     <div className={s.productGrid}>{content.brand.categories.map((category, index) => <article className={s.productCard} data-reveal={index % 5} key={category.title}>
-      <div className={s.productVisual}><Picture contain src={category.image} /><span className={s.productIcon}><Icon name={category.icon} /></span></div>
+      <div className={s.productVisual}><Picture contain src={category.image} sizes={productPhotoSizes} /><span className={s.productIcon}><Icon name={category.icon} /></span></div>
       <div className={s.productCopy}><h3>{category.title}</h3><p>{category.body}</p></div>
     </article>)}</div>
   </div></section>;
@@ -94,14 +98,14 @@ function Hoses() {
   const h = content.brand.hoses;
   return <section className={s.hosesSection}><div className={s.container}>
     <div className={s.hosesHero}><div className={s.hosesLead} data-reveal={0}><h2>{h.title}</h2><p className={s.hosesPromise}>{h.promise}</p><p className={s.hosesIntro}>{h.intro}</p></div>
-      <Picture src="/images/brand/purple-hoses-range.webp" alt={h.title} className={s.hosesPicture} reveal={2} />
+      <Picture src="/images/brand/purple-hoses-customer.webp" alt="Комплект фиолетовых силиконовых патрубков BALFOR" className={s.hosesPicture} reveal={2} />
     </div>
     <div className={s.hosesFeatures}>
       <article data-reveal={0}><h3>{h.colorTitle}</h3><p>{h.colorBody}</p></article>
       <article data-reveal={1}><h3>{h.geometryTitle}</h3><p>{h.geometryBody}</p></article>
     </div>
     <div className={s.hosesDetailGrid}>
-      <Picture src="/images/brand/purple-hose-detail.webp" reveal={0} />
+      <Picture src="/images/brand/purple-hose-detail.webp" alt="Фиолетовый силиконовый патрубок крупным планом" reveal={0} />
       <div className={s.hosesOutcomes} data-reveal={1}><h3>{h.outcomeTitle}</h3><ul>{h.outcomes.map(outcome => <li key={outcome}><Icon name="check" /><span>{outcome}</span></li>)}</ul></div>
     </div>
     <div className={s.hosesClosing} data-reveal={0}><h3>{h.finalTitle}</h3><p>{h.finalBody}</p></div>
@@ -121,7 +125,18 @@ export function BrandPage() {
   return <main id="main-content">
     <section className={`${s.hero} ${s.brandHero}`}><div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy} data-reveal={0}><h1>{content.labels.brand}</h1><p className={s.heroIntro}>{content.brand.intro}</p></div>
-      <div className={s.heroVisual} data-reveal={2}><Picture priority src="/images/brand/press-operator-hero.webp" alt={content.labels.production} /></div>
+      <div className={s.heroVisual} data-reveal={2}>
+        <div className={s.picture}>
+          <Image
+            src="/images/brand/brand-hero-collage.webp"
+            alt="Автокомпоненты и фирменная упаковка BALFOR"
+            width={1448}
+            height={1086}
+            sizes="(max-width: 900px) 92vw, (max-width: 1432px) 46vw, 630px"
+            preload
+          />
+        </div>
+      </div>
     </div></section>
     <ProductGroups /><Materials /><Hoses /><PartnerBenefits />
   </main>;
@@ -131,7 +146,7 @@ type Operation = { title: string; body: string[]; image?: string };
 
 function OperationArticle({ operation, reveal }: { operation: Operation; reveal?: number }) {
   return <article className={`${s.operation} ${operation.image ? s.operationIllustrated : ''}`} data-reveal={reveal}>
-    {operation.image && <Picture src={operation.image} alt={operation.title} className={s.operationPicture} />}
+    {operation.image && <Picture src={operation.image} alt={operation.title} className={s.operationPicture} sizes="(max-width: 760px) 120vw, (max-width: 1432px) 62vw, 900px" />}
     <div className={s.operationCopy}><h4>{operation.title}</h4>{operation.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
   </article>;
 }
@@ -171,7 +186,7 @@ export function AboutPage() {
   return <main id="main-content">
     <section className={s.aboutOpening}><div className={s.container}>
       <h1 data-reveal={0}>{content.about.title}</h1>
-      <div className={s.aboutIntroGrid}><div data-reveal={1}>{content.about.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><Picture priority reveal={2} src="/images/design/equipment-retouched.webp" alt={content.labels.production} className={s.aboutIntroPhoto} /></div>
+      <div className={s.aboutIntroGrid}><div data-reveal={1}>{content.about.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><Picture priority reveal={2} src="/images/design/equipment-retouched.webp" alt={content.labels.production} className={s.aboutIntroPhoto} sizes="(max-width: 760px) 145vw, (max-width: 1432px) 68vw, 960px" /></div>
     </div></section>
     <section className={s.mission}><div className={`${s.container} ${s.missionInner}`}><h2 data-reveal={0}>{content.about.missionTitle}</h2><p data-reveal={1}>{content.about.mission}</p></div></section>
     <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-about.mp4" posterSrc="/images/video-covers/about-real-frame.webp" />
@@ -183,7 +198,7 @@ export function ContractPage() {
   return <main id="main-content">
     <section className={`${s.hero} ${s.contractHero}`}><div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy} data-reveal={0}><h1>{content.labels.contract}</h1><p className={s.heroIntro}>{content.contract.intro}</p></div>
-      <div className={s.heroVisual} data-reveal={2}><Picture priority src="/images/gallery/balfor-workshop.webp" alt={content.labels.contract} /></div>
+      <div className={s.heroVisual} data-reveal={2}><Picture priority sizes={heroPhotoSizes} src="/images/brand/press-operator-hero.webp" alt="Оператор работает на производственном прессе BALFOR" /></div>
     </div></section>
     <section className={s.section}><div className={`${s.container} ${s.packagingGrid}`}><div data-reveal={0}><Icon name="package" className={s.largeIcon} /><p className={s.packagingCopy}>{content.contract.packaging}</p></div><Picture src="/images/gallery/balfor-formed-products.webp" reveal={2} /></div></section>
     <section className={s.guarantee}><div className={`${s.container} ${s.guaranteeInner}`} data-reveal={0}><Icon name="shield" /><p>{content.contract.guarantee}</p></div></section>

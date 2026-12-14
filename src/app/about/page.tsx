@@ -2,11 +2,16 @@ import { AboutPage } from "@/components/SiteDesign/SiteDesign";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "О компании",
+  title: "Производство автокомпонентов в Балаково",
   path: "/about",
   description:
-    "Производство BALFOR в Балаково: автокомпоненты для ВАЗ, ГАЗ, УАЗ и КАМАЗ, материалы и основные производственные процессы.",
-  image: { path: "/images/design/equipment-retouched.webp", width: 1448, height: 1086 },
+    "О компании «Балфор»: производство автокомпонентов для ВАЗ, ГАЗ, УАЗ и КАМАЗ. Подготовка силиконовой смеси, вулканизация, литьё и выпуск патрубков.",
+  image: {
+    path: "/images/design/equipment-retouched.webp",
+    width: 1448,
+    height: 1086,
+    alt: "Оборудование для подготовки смеси на предприятии «Балфор»",
+  },
 });
 
 export default function Page() {

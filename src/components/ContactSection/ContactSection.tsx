@@ -19,21 +19,27 @@ import { Container } from "../Container/Container";
 import { scheduleCooperationScroll } from "../CooperationLink/CooperationLink";
 import { withBasePath } from "@/lib/public-path";
 import { CONTACTS } from "@/lib/contacts";
+import {
+  contactInterests,
+  isContactInterest,
+  normalizeContactName,
+  normalizeContactPhone,
+  type ContactInterest,
+} from "@/lib/contact-form";
 import content from "@/content/balfor.json";
 import styles from "./ContactSection.module.css";
 
-const interestOptions = [
-  { value: "dealer", label: "Дистрибьюторство" },
-  { value: "contract", label: "Контрактное производство" },
-  { value: "products", label: "Продукция BALFOR" },
-] as const;
+const interestOptions = (Object.keys(contactInterests) as ContactInterest[]).map((value) => ({
+  value,
+  label: contactInterests[value],
+}));
 
 const isContactFormEnabled =
   process.env.NEXT_PUBLIC_CONTACT_FORM_ENABLED !== "false";
 const subscribeToHydration = () => () => {};
-const contactEndpoint = withBasePath("/api/contact");
+const contactEndpoint = withBasePath("/api/contact/");
 
-type InterestValue = (typeof interestOptions)[number]["value"];
+type InterestValue = ContactInterest;
 type FieldName = "name" | "phone" | "interest" | "consentData" | "consentPrivacy";
 type FieldErrors = Partial<Record<FieldName, string>>;
 type SubmissionState = "idle" | "success" | "error";
@@ -65,7 +71,7 @@ function InterestParamSync({ defaultInterest, onChange }: InterestParamSyncProps
 
   useEffect(() => {
     onChange(
-      interestParam === "dealer" || interestParam === "contract" || interestParam === "products"
+      isContactInterest(interestParam)
         ? interestParam
         : (defaultInterest ?? ""),
     );
@@ -98,13 +104,7 @@ function normalizeName(value: string) {
 }
 
 function isValidName(name: string) {
-  const trimmedName = name.trim();
-
-  return (
-    trimmedName.length >= 2 &&
-    trimmedName.length <= 100 &&
-    /^[\p{L}\p{M} '-]+$/u.test(trimmedName)
-  );
+  return normalizeContactName(name) !== null;
 }
 
 function getPhoneParts(value: string) {
@@ -118,7 +118,7 @@ function getPhoneParts(value: string) {
   };
 }
 
-function isRussianPhoneInput(value: string, digits: string, hasLeadingPlus: boolean) {
+function isRussianPhoneInput(digits: string, hasLeadingPlus: boolean) {
   return (
     (hasLeadingPlus && digits.startsWith("7")) ||
     (!hasLeadingPlus && (digits.startsWith("7") || digits.startsWith("8")))
@@ -162,36 +162,15 @@ function formatPhone(value: string) {
     return "";
   }
 
-  if (isRussianPhoneInput(value, digits, hasLeadingPlus)) {
+  if (isRussianPhoneInput(digits, hasLeadingPlus)) {
     return formatRussianPhone(digits.slice(1, 11));
   }
 
   return `${hasLeadingPlus ? "+" : ""}${digits}`;
 }
 
-function normalizePhone(value: string) {
-  const { digits, hasLeadingPlus } = getPhoneParts(value);
-
-  if (!digits) {
-    return "";
-  }
-
-  if (isRussianPhoneInput(value, digits, hasLeadingPlus)) {
-    return `+7${digits.slice(1, 11)}`;
-  }
-
-  return `${hasLeadingPlus ? "+" : ""}${digits}`;
-}
-
 function isValidPhone(phone: string) {
-  const normalizedPhone = normalizePhone(phone);
-  const digits = normalizedPhone.replace(/\D/g, "");
-
-  return (
-    digits.length >= 7 &&
-    digits.length <= 15 &&
-    new Set(digits).size > 1
-  );
+  return normalizeContactPhone(phone) !== null;
 }
 
 function getPhoneCaretPosition(value: string, digitCount: number) {
@@ -531,13 +510,17 @@ export function ContactSection({
     setSubmissionState("idle");
     setIsSubmitting(true);
 
+    const request = new AbortController();
+    const timeout = window.setTimeout(() => request.abort(), 30_000);
+
     try {
       const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: request.signal,
         body: JSON.stringify({
-          name: name.trim(),
-          phone: normalizePhone(phone),
+          name: String(data.get("name") ?? "").trim(),
+          phone: normalizeContactPhone(String(data.get("phone") ?? "")),
           interest,
           consentData: data.get("consentData") === "on",
           consentPrivacy: data.get("consentPrivacy") === "on",
@@ -558,6 +541,7 @@ export function ContactSection({
     } catch {
       setSubmissionState("error");
     } finally {
+      window.clearTimeout(timeout);
       requestPending.current = false;
       setIsSubmitting(false);
     }
@@ -586,8 +570,7 @@ export function ContactSection({
 
             <div className={styles.formPanel} data-cooperation-form-panel data-reveal={1}>
               {submissionState === "success" && (
-                <div className={styles.success} tabIndex={-1} ref={(node) => node?.focus({ preventScroll: true })}>
-                  <p className={styles.successIndex}>Заявка принята</p>
+                <div className={styles.success} tabIndex={-1} ref={(node) => node?.focus()}>
                   <h3>Спасибо! Заявка отправлена.</h3>
                   <p>
                     Мы получили ваши контакты и свяжемся с вами по указанному
@@ -595,8 +578,9 @@ export function ContactSection({
                   </p>
                 </div>
               )}
-              <form
+              {isContactFormEnabled ? <form
                 action={contactEndpoint}
+                aria-busy={isSubmitting}
                 className={styles.form}
                 inert={submissionState === "success"}
                 method="post"
@@ -609,6 +593,7 @@ export function ContactSection({
                       aria-describedby={errors.name ? "contact-name-error" : undefined}
                       aria-invalid={Boolean(errors.name)}
                       autoComplete="name"
+                      disabled={isSubmitting}
                       id="contact-name"
                       maxLength={100}
                       name="name"
@@ -630,6 +615,7 @@ export function ContactSection({
                       aria-describedby={errors.phone ? "contact-phone-error" : undefined}
                       aria-invalid={Boolean(errors.phone)}
                       autoComplete="tel"
+                      disabled={isSubmitting}
                       id="contact-phone"
                       inputMode="tel"
                       onBlur={() => updateFieldError("phone", phone, true)}
@@ -648,7 +634,7 @@ export function ContactSection({
 
                   <div className={styles.field}>
                     <InterestDropdown
-                      disabled={!isHydrated}
+                      disabled={!isHydrated || isSubmitting}
                       error={errors.interest}
                       onChange={handleInterestChange}
                       value={interest}
@@ -678,6 +664,7 @@ export function ContactSection({
                           errors.consentData ? "contact-consent-data-error" : undefined
                         }
                         aria-invalid={Boolean(errors.consentData)}
+                        disabled={isSubmitting}
                         id="contact-consent-data"
                         name="consentData"
                         required
@@ -707,6 +694,7 @@ export function ContactSection({
                             : undefined
                         }
                         aria-invalid={Boolean(errors.consentPrivacy)}
+                        disabled={isSubmitting}
                         id="contact-consent-privacy"
                         name="consentPrivacy"
                         required
@@ -730,25 +718,30 @@ export function ContactSection({
                   <button
                     aria-busy={isSubmitting}
                     className={styles.submitButton}
-                    disabled={!isHydrated || !isContactFormEnabled || isSubmitting}
+                    disabled={!isHydrated || isSubmitting}
                     type="submit"
                   >
                     {isSubmitting ? "Отправляем…" : "Отправить заявку"}
                   </button>
 
-                  <div className={styles.formStatus} aria-live="polite">
+                  <div className={styles.formStatus} role="status">
                     {submissionState === "error" && (
                       <p className={styles.formError}>
-                        Не удалось отправить заявку. Попробуйте ещё раз.
+                        Не удалось подтвердить отправку. Попробуйте ещё раз или позвоните{" "}
+                        <a href={CONTACTS.phoneHref}>{CONTACTS.phone}</a>.
                       </p>
                     )}
-                    {isContactFormEnabled ? (
-                      <noscript><p className={styles.formNotice}>Отправка формы временно недоступна.</p></noscript>
-                    ) : (
-                      <p className={styles.formNotice}>Отправка формы временно недоступна.</p>
-                    )}
+                    <noscript><p className={styles.formNotice}>Для отправки заявки включите JavaScript или свяжитесь с нами по телефону или почте.</p></noscript>
                   </div>
-              </form>
+              </form> : (
+                <div className={styles.formUnavailable}>
+                  <h3>Свяжитесь с нами напрямую</h3>
+                  <p>На этой версии сайта форма недоступна. Позвоните{" "}
+                    <a href={CONTACTS.phoneHref}>{CONTACTS.phone}</a>{" "}
+                    или напишите на <a href={CONTACTS.emailHref}>{CONTACTS.email}</a>.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
       </Container>

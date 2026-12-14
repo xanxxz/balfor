@@ -23,7 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       NEXT_PUBLIC_BASE_PATH: /balfor
-      NEXT_PUBLIC_SITE_URL: https://xanxxz.github.io
+      NEXT_PUBLIC_SITE_URL: https://xanxxz.github.io/balfor/
+      NEXT_PUBLIC_SITE_INDEXABLE: "false"
       NEXT_PUBLIC_CONTACT_FORM_ENABLED: "false"
     steps:
       - name: Checkout
@@ -42,7 +43,7 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
       - name: Build static site
-        run: npm run build
+        run: npm run build:static
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

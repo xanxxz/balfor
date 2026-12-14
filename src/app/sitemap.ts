@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { getAbsoluteUrl } from "@/lib/seo";
+import { getAbsoluteUrl, isSiteIndexable } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -15,6 +15,8 @@ const publicPages = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!isSiteIndexable) return [];
+
   return publicPages.flatMap((path) => {
     const url = getAbsoluteUrl(path);
     return url ? [{ url }] : [];

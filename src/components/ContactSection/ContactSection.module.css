@@ -5,7 +5,7 @@
 .title{max-width:540px;font-size:clamp(2.5rem,4.2vw,3.9rem);font-weight:600;line-height:1.08;letter-spacing:-.04em}
 .formPanel{display:grid;align-items:center;min-width:0;padding:clamp(32px,3.8vw,56px);color:var(--color-text);background:#fff;border-radius:0 3px 3px 0}
 .form,.success{grid-area:1/1;width:100%}
-.form[inert]{visibility:hidden}
+.form[inert]{display:none}
 .form{display:flex;flex-direction:column;gap:22px}
 .field{position:relative;min-width:0}
 .field label{display:block;margin-bottom:9px;font-size:16px;font-weight:600;line-height:1.4}
@@ -45,10 +45,9 @@
 .submitButton:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px;box-shadow:none}
 .submitButton:disabled{opacity:.78;cursor:default}
 .submitButton:disabled[aria-busy="true"]{cursor:wait}
-.success{max-width:620px;margin-inline:auto;animation:menuIn var(--transition-duration) var(--transition-timing)}
-.successIndex{font-size:15px;font-weight:600;color:var(--color-primary);margin-bottom:18px}
+.success{max-width:620px;margin-inline:auto;scroll-margin-top:calc(var(--header-height) + 24px);animation:menuIn var(--transition-duration) var(--transition-timing)}
 .success h3{font-size:32px;line-height:1.15}
-.success>p:not(.successIndex){font-size:17px;line-height:1.6;color:var(--color-text-muted);margin-top:20px}
+.success p{font-size:17px;line-height:1.6;color:var(--color-text-muted);margin-top:20px}
 .contactsPage{border-top:0}
 @media(max-width:1199px){.panel{grid-template-columns:.85fr 1.15fr}.info{padding:40px 34px}.formPanel{padding:40px 34px}.title{font-size:clamp(2.5rem,4.2vw,3.2rem)}.consent label{font-size:14px}}
 @media(max-width:899px){.panel{grid-template-columns:1fr;min-height:0}.info{padding:32px 36px;border-radius:3px 3px 0 0}.title{max-width:640px;font-size:36px;line-height:1.12}.title::after{margin-top:20px;width:40px}.formPanel{padding:36px;border-radius:0 0 3px 3px}.form{max-width:620px;margin-inline:auto}}
@@ -99,6 +98,13 @@
   margin-block: -12px -30px;
   font-size: 15px;
 }
+
+.formUnavailable{max-width:38ch}
+.formUnavailable h3{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2}
+.formUnavailable p{margin-top:14px;color:var(--color-text-muted);line-height:1.6}
+.formUnavailable a,.formError a{color:inherit;font-weight:650;white-space:nowrap}
+.formUnavailable a:hover,.formError a:hover{text-decoration:underline}
+.formStatus:has(.formError){margin-bottom:0}
 
 @keyframes menuIn {
   from { opacity: 0; transform: translateY(-4px); }

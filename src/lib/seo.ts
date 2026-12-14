@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const defaultSiteUrl = process.env.NODE_ENV === "development"
+  ? "http://localhost:3000"
+  : "https://bal-for.ru";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || defaultSiteUrl;
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/u, "");
+export const isSiteIndexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE !== "false";
 
 function parseSiteUrl(value: string | undefined) {
   if (!value) {
@@ -11,11 +15,12 @@ function parseSiteUrl(value: string | undefined) {
   try {
     const url = new URL(value);
 
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) {
       return null;
     }
 
-    url.pathname = basePath ? `${basePath}/` : "/";
+    const pathname = url.pathname.replace(/\/+$/u, "") || basePath;
+    url.pathname = `${pathname}/`;
     url.search = "";
     url.hash = "";
 
@@ -27,15 +32,11 @@ function parseSiteUrl(value: string | undefined) {
 
 export const siteUrl = parseSiteUrl(rawSiteUrl);
 
-export const metadataBase =
-  siteUrl ??
-  (process.env.NODE_ENV === "development"
-    ? new URL("http://localhost:3000")
-    : undefined);
+export const metadataBase = siteUrl ?? undefined;
 
 type PageMetadataOptions = Readonly<{
   description?: string;
-  image?: Readonly<{ height: number; path: `/${string}`; width: number }>;
+  image?: Readonly<{ alt: string; height: number; path: `/${string}`; width: number }>;
   path: `/${string}` | "/";
   title: string;
 }>;
@@ -75,7 +76,7 @@ export function createPageMetadata({
               url: socialImage,
               width: image?.width ?? 1800,
               height: image?.height ?? 1350,
-              alt: "Производство BALFOR",
+              alt: image?.alt ?? "Оборудование на производстве автокомпонентов в Балаково",
             },
           ]
         : undefined,

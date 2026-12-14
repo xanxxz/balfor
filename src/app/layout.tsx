@@ -6,7 +6,7 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { SiteMotion } from "@/components/SiteDesign/SiteMotion";
 import { CONTACTS } from "@/lib/contacts";
-import { getAbsoluteUrl, metadataBase } from "@/lib/seo";
+import { getAbsoluteUrl, isSiteIndexable, metadataBase } from "@/lib/seo";
 import { withBasePath } from "@/lib/public-path";
 import "@/styles/globals.css";
 
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   referrer: "strict-origin-when-cross-origin",
   robots: {
-    index: true,
+    index: isSiteIndexable,
     follow: true,
   },
 };
@@ -60,7 +60,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "BALFOR",
-  legalName: "ООО «БАЛФОР»",
+  legalName: "ООО «Балфор»",
   telephone: CONTACTS.phoneHref.replace(/^tel:/u, ""),
   email: CONTACTS.email,
   address: {
@@ -82,10 +82,7 @@ const organizationJsonLd = {
     ? {
         "@id": `${organizationUrl}#organization`,
         url: organizationUrl,
-        logo: new URL(
-          withBasePath("/brand/logo_rus_s.png"),
-          new URL(organizationUrl).origin,
-        ).toString(),
+        logo: getAbsoluteUrl("/brand/logo_rus_s.png"),
       }
     : {}),
 };

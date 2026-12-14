@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { getAbsoluteUrl } from "@/lib/seo";
+import { getAbsoluteUrl, isSiteIndexable } from "@/lib/seo";
+import { withBasePath } from "@/lib/public-path";
 
 export const dynamic = "force-static";
 
@@ -11,8 +12,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/api/",
+      disallow: withBasePath("/api/"),
     },
-    sitemap: sitemap ?? undefined,
+    sitemap: isSiteIndexable ? (sitemap ?? undefined) : undefined,
   };
 }
