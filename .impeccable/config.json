@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/ProductionVideo/ProductionVideo.module.css"
+        ],
+        "createdAt": "2026-11-13T10:57:14.192Z",
+        "reason": "CSS borders form the existing video play triangle and its mobile size; neither is a card accent."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-17T11:49:39.255Z",
+        "reason": "Codex: Arial is the system font in the existing transactional HTML email (Arial, Helvetica, sans-serif), per the email compatibility requirement."
+      }
+    ]
+  }
+}

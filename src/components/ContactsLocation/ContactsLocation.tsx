@@ -1,7 +1,7 @@
 import { CONTACTS } from "@/lib/contacts";
 
 import { Container } from "../Container/Container";
-import { ProductGroupsReveal } from "../ProductGroups/ProductGroupsReveal";
+import { ContactsLocationReveal } from "./ContactsLocationReveal";
 import styles from "./ContactsLocation.module.css";
 
 const mapHref = `https://yandex.ru/maps/?text=${encodeURIComponent(CONTACTS.address)}`;
@@ -16,7 +16,7 @@ export function ContactsLocation() {
   return (
     <section className={styles.section} aria-labelledby="location-title">
       <Container>
-        <ProductGroupsReveal>
+        <ContactsLocationReveal>
           <div className={styles.layout}>
             <div className={styles.heading}>
               <h2 className={styles.title} id="location-title" data-reveal-item>
@@ -35,7 +35,7 @@ export function ContactsLocation() {
               </a>
             </div>
           </div>
-        </ProductGroupsReveal>
+        </ContactsLocationReveal>
       </Container>
     </section>
   );

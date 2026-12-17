@@ -40,28 +40,6 @@
 
 .heading { grid-column: 1 / span 5; }
 
-.sectionIndex {
-  display: inline-flex;
-  margin-bottom: 20px;
-  align-items: center;
-  color: var(--color-primary);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  gap: 9px;
-}
-
-.sectionIndex::before {
-  width: 30px;
-  height: 2px;
-  margin-right: 3px;
-  background: var(--color-accent);
-  content: "";
-}
-
-.sectionIndex span:nth-child(2) { color: var(--color-text-muted); }
-
 .title {
   max-width: 600px;
   font-size: clamp(2.75rem, 4.2vw, 3.8rem);
@@ -142,8 +120,6 @@
 
 @media (max-width: 559px) {
   .section { padding-block: 58px 64px; }
-  .sectionIndex { margin-bottom: 17px; font-size: 0.875rem; }
-  .sectionIndex::before { width: 24px; }
   .title { font-size: clamp(2.4rem, 10.5vw, 2.85rem); }
   .location { margin-top: 34px; padding: 18px 0 0 18px; }
   .location p { overflow-wrap: anywhere; font-size: 1.25rem; }

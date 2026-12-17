@@ -1,8 +1,8 @@
-:HL["/balfor/_next/static/chunks/2oio-w1uagno2.css","style"]
+:HL["/balfor/_next/static/chunks/3h8t42b-b27kr.css","style"]
 :HL["/balfor/_next/static/chunks/1zjto2i8dt8pi.css","style"]
 :HL["/balfor/_next/static/media/Onest_Bold-s.p.1i7-ovxaziau-.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/balfor/_next/static/media/Onest_Medium-s.p.0eu1u0tlg4olg.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/balfor/_next/static/media/Onest_Regular-s.p.2d_5alx2717py.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/balfor/_next/static/media/Onest_SemiBold-s.p.0pi3fgls28-sb.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/balfor/images/production/production-hero-equipment.webp","image",{"fetchPriority":"high","imageSrcSet":"/balfor/images/production/production-hero-equipment-480w.webp 480w, /balfor/images/production/production-hero-equipment-768w.webp 768w, /balfor/images/production/production-hero-equipment-1024w.webp 1024w, /balfor/images/production/production-hero-equipment-1440w.webp 1440w, /balfor/images/production/production-hero-equipment.webp 1800w","imageSizes":"(max-width: 900px) 92vw, 750px"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"PMy4bitBKHPfRNKVzLbRq"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"db3bxa75MgJo9yggyN0UP"}

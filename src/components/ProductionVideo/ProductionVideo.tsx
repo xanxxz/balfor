@@ -9,15 +9,15 @@ import styles from "./ProductionVideo.module.css";
 
 type ProductionVideoProps = Readonly<{
   title: string;
-  videoSrc?: string;
-  posterSrc?: string;
+  videoSrc: string;
+  posterSrc: string;
   muted?: boolean;
 }>;
 
 export function ProductionVideo({
   title,
-  videoSrc = "/videos/balfor-about.mp4",
-  posterSrc = "/images/about/balfor-about-video-poster.webp",
+  videoSrc,
+  posterSrc,
   muted = false,
 }: ProductionVideoProps) {
   const [isPlaying, setIsPlaying] = useState(false);

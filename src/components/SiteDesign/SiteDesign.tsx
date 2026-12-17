@@ -35,7 +35,7 @@ const drawings: Record<string, ReactNode> = {
   play: <path d="m9 5 10 7-10 7z"/>,
 };
 
-export function Icon({ name, className = '' }: { name: string; className?: string }) {
+function Icon({ name, className = '' }: { name: string; className?: string }) {
   return <svg className={className} width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{drawings[name] || drawings.material}</svg>;
 }
 
@@ -43,7 +43,7 @@ const splitPhotoSizes = '(max-width: 760px) 92vw, (max-width: 1432px) 46vw, 640p
 const heroPhotoSizes = '(max-width: 900px) 92vw, 750px';
 const productPhotoSizes = '(max-width: 760px) 44vw, (max-width: 1199px) 29vw, 250px';
 
-export function Picture({ src, alt = '', className = '', priority = false, contain = false, reveal, sizes = splitPhotoSizes }: { src: string; alt?: string; className?: string; priority?: boolean; contain?: boolean; reveal?: number; sizes?: string }) {
+function Picture({ src, alt = '', className = '', priority = false, contain = false, reveal, sizes = splitPhotoSizes }: { src: string; alt?: string; className?: string; priority?: boolean; contain?: boolean; reveal?: number; sizes?: string }) {
   return <div className={`${s.picture} ${contain ? s.contain : ''} ${className}`} data-reveal={reveal}><Image src={src} alt={alt} width={1600} height={1100} preload={priority} sizes={sizes} /></div>;
 }
 
@@ -54,7 +54,7 @@ function DirectionLinks() {
   </div>;
 }
 
-export function ContactEntry({ defaultInterest }: { defaultInterest?: 'dealer' | 'contract' } = {}) {
+function ContactEntry({ defaultInterest }: { defaultInterest?: 'dealer' | 'contract' } = {}) {
   return <ContactSection title={content.labels.form} defaultInterest={defaultInterest} />;
 }
 
@@ -145,7 +145,7 @@ export function BrandPage() {
 type Operation = { title: string; body: string[]; image?: string };
 
 function OperationArticle({ operation, reveal }: { operation: Operation; reveal?: number }) {
-  return <article className={`${s.operation} ${operation.image ? s.operationIllustrated : ''}`} data-reveal={reveal}>
+  return <article className={s.operation} data-reveal={reveal}>
     {operation.image && <Picture src={operation.image} alt={operation.title} className={s.operationPicture} sizes="(max-width: 760px) 120vw, (max-width: 1432px) 62vw, 900px" />}
     <div className={s.operationCopy}><h4>{operation.title}</h4>{operation.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
   </article>;
@@ -153,14 +153,14 @@ function OperationArticle({ operation, reveal }: { operation: Operation; reveal?
 
 function ProductionProcess() {
   const [mixing, vulcanisation, casting, hoses] = content.about.stages;
-  return <section className={s.processSection} id="production-process">
+  return <section id="production-process">
     <div className={`${s.container} ${s.processHeading}`} data-reveal={0}><h2>{content.about.processTitle}</h2></div>
     <ProcessNavigation stages={content.about.stages.map(({ id, title }) => ({ id, title }))} />
     <section className={`${s.processStage} ${s.mixingStage}`} id={mixing.id}>
       <div className={s.container}><div className={s.stageIntro} data-reveal={0}><h3>{mixing.title}</h3><p>{mixing.intro}</p></div>
       </div>
     </section>
-    <section className={`${s.processStage} ${s.vulcanisationStage}`} id={vulcanisation.id}>
+    <section className={s.processStage} id={vulcanisation.id}>
       <div className={s.container}><div className={s.stageIntro} data-reveal={0}><h3>{vulcanisation.title}</h3><p>{vulcanisation.intro}</p></div>
         <div className={s.operationPhotoGrid}>{vulcanisation.operations.slice(0,2).map((operation, index) => <OperationArticle key={operation.title} operation={operation} reveal={index + 1} />)}</div>
         <div className={s.operationTextGrid}>{vulcanisation.operations.slice(2).map((operation, index) => <OperationArticle key={operation.title} operation={operation} reveal={index + 1} />)}</div>
