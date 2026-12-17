@@ -7,10 +7,10 @@ export const metadata = createPageMetadata({
   description:
     "О компании «Балфор»: производство автокомпонентов для ВАЗ, ГАЗ, УАЗ и КАМАЗ. Подготовка силиконовой смеси, вулканизация, литьё и выпуск патрубков.",
   image: {
-    path: "/images/design/equipment-retouched.webp",
-    width: 1448,
-    height: 1086,
-    alt: "Оборудование для подготовки смеси на предприятии «Балфор»",
+    path: "/images/about/rubber-workshop-hero.webp",
+    width: 1585,
+    height: 992,
+    alt: "Оборудование в резиновом цехе «Балфор»",
   },
 });
 

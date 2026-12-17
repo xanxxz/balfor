@@ -186,7 +186,19 @@ export function AboutPage() {
   return <main id="main-content">
     <section className={s.aboutOpening}><div className={s.container}>
       <h1 data-reveal={0}>{content.about.title}</h1>
-      <div className={s.aboutIntroGrid}><div data-reveal={1}>{content.about.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><Picture priority reveal={2} src="/images/design/equipment-retouched.webp" alt={content.labels.production} className={s.aboutIntroPhoto} sizes="(max-width: 760px) 145vw, (max-width: 1432px) 68vw, 960px" /></div>
+      <div className={s.aboutIntroGrid}>
+        <div data-reveal={1}>{content.about.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+        <div className={`${s.picture} ${s.aboutIntroPhoto}`} data-reveal={2}>
+          <Image
+            src="/images/about/rubber-workshop-hero.webp"
+            alt="Оборудование в резиновом цехе «Балфор»"
+            width={1585}
+            height={992}
+            sizes={splitPhotoSizes}
+            preload
+          />
+        </div>
+      </div>
     </div></section>
     <section className={s.mission}><div className={`${s.container} ${s.missionInner}`}><h2 data-reveal={0}>{content.about.missionTitle}</h2><p data-reveal={1}>{content.about.mission}</p></div></section>
     <ProductionVideo title={content.labels.video} videoSrc="/videos/balfor-about.mp4" posterSrc="/images/video-covers/about-real-frame.webp" />
